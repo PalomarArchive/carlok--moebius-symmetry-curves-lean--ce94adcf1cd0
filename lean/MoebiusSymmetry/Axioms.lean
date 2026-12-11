@@ -3,6 +3,7 @@ import MoebiusSymmetry.SharpStatements
 import MoebiusSymmetry.CountStatements
 import MoebiusSymmetry.SmallStatements
 import MoebiusSymmetry.AxialStatements
+import MoebiusSymmetry.HorizStatements
 
 /-! Prints the axioms of the M1 to M4 and M6 (first part) results at build time. -/
 
@@ -31,3 +32,8 @@ import MoebiusSymmetry.AxialStatements
 #print axioms MoebiusSymmetry.thm17_CN
 #print axioms MoebiusSymmetry.thm17_DN
 #print axioms MoebiusSymmetry.thm17_reflections
+#print axioms MoebiusSymmetry.thm17_CNh
+#print axioms MoebiusSymmetry.thm17_S2N
+#print axioms MoebiusSymmetry.thm17_DNh_parity
+#print axioms MoebiusSymmetry.thm20_S4
+#print axioms MoebiusSymmetry.thm20_D2h
