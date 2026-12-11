@@ -1,0 +1,11 @@
+# Lean 4 build environment for lean/ (elan only; the toolchain is chosen by lean-toolchain).
+FROM docker.io/library/debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl git xz-utils zstd \
+    && rm -rf /var/lib/apt/lists/*
+RUN useradd -m lean
+USER lean
+WORKDIR /home/lean
+RUN curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+      | sh -s -- -y --default-toolchain none
+ENV PATH=/home/lean/.elan/bin:$PATH
