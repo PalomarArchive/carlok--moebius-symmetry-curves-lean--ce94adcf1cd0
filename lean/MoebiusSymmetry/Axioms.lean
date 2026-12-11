@@ -2,8 +2,9 @@ import MoebiusSymmetry.Statements
 import MoebiusSymmetry.SharpStatements
 import MoebiusSymmetry.CountStatements
 import MoebiusSymmetry.SmallStatements
+import MoebiusSymmetry.AxialStatements
 
-/-! Prints the axioms of the M1 to M4 results at build time. -/
+/-! Prints the axioms of the M1 to M4 and M6 (first part) results at build time. -/
 
 #print axioms MoebiusSymmetry.support_symm_of_dagger
 #print axioms MoebiusSymmetry.lemma1_supp
@@ -23,3 +24,10 @@ import MoebiusSymmetry.SmallStatements
 #print axioms MoebiusSymmetry.cor6_odd_order_holomorphic
 #print axioms MoebiusSymmetry.cor6_no_polyhedral
 #print axioms MoebiusSymmetry.cor6_bound
+#print axioms MoebiusSymmetry.lemma14_3
+#print axioms MoebiusSymmetry.lemma14_4
+#print axioms MoebiusSymmetry.lemma15_phase
+#print axioms MoebiusSymmetry.lemma16_swap
+#print axioms MoebiusSymmetry.thm17_CN
+#print axioms MoebiusSymmetry.thm17_DN
+#print axioms MoebiusSymmetry.thm17_reflections
