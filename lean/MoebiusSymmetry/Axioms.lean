@@ -2,6 +2,7 @@ import MoebiusSymmetry.Statements
 import MoebiusSymmetry.SharpStatements
 import MoebiusSymmetry.CountStatements
 import MoebiusSymmetry.TableStatements
+import MoebiusSymmetry.DegreeStatements
 
 /-! Prints the axioms of the M1, M2 and M3 results at build time. -/
 
@@ -20,3 +21,6 @@ import MoebiusSymmetry.TableStatements
 #print axioms MoebiusSymmetry.theorem4_short
 #print axioms MoebiusSymmetry.theorem4_long
 #print axioms MoebiusSymmetry.thm10_table
+#print axioms MoebiusSymmetry.thm21_deg34
+#print axioms MoebiusSymmetry.thm21_I_list
+#print axioms MoebiusSymmetry.thm21_Ih_list
