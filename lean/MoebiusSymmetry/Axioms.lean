@@ -1,7 +1,8 @@
 import MoebiusSymmetry.Statements
 import MoebiusSymmetry.SharpStatements
+import MoebiusSymmetry.CountStatements
 
-/-! Prints the axioms of the M1 and M3 results at build time. -/
+/-! Prints the axioms of the M1, M2 and M3 results at build time. -/
 
 #print axioms MoebiusSymmetry.support_symm_of_dagger
 #print axioms MoebiusSymmetry.lemma1_supp
@@ -15,3 +16,5 @@ import MoebiusSymmetry.SharpStatements
 #print axioms MoebiusSymmetry.sharp_group_card
 #print axioms MoebiusSymmetry.sharp_group_preserves
 #print axioms MoebiusSymmetry.sharp_group_holomorphic
+#print axioms MoebiusSymmetry.theorem4_short
+#print axioms MoebiusSymmetry.theorem4_long

@@ -34,3 +34,26 @@
   - Order `4n`: the group is `H ∪ H·conj` with `H` the dihedral image (`2n` elements, injectivity from the dependency). Conjugation normalizes `H` and is not Möbius: a Möbius map that fixes `0`, `1` and `∞` is the identity, but conjugation moves `i`.
 - `sharp_group_card` and `sharp_group_holomorphic` carry the frozen hypothesis `2 ≤ n`, which the proofs do not use (they hold for `n ≥ 1`). The unused-variable lint is silenced on those two declarations only.
 - Nothing failed. No statement of the note was found false.
+
+## 2026-12-11: session 4 (M2, Theorem 4)
+
+- Carlo's words, relayed by the coordinating session: "approve Eisenstein, merge the branch and push" (M1 and M3 were then pushed to `main`), and later "Continue with M2". Work is on local branch `lean-m2`, cut from `main` at 1fb1d68.
+- Froze the M2 statements in `MoebiusSymmetry/CountStatements.lean` before any proof (commit 6f88b3b).
+  - Theorems: `theorem4_short` and `theorem4_long`.
+  - Definitions: `rotMap`, `invMap`, `conjRotMap`, `conjInvMap` (the maps `az`, `a/z`, `az̄`, `a/z̄` as permutations of the sphere, `a : ℂˣ`) and `IsNormalForm`.
+- Proved both. Statements and definitions are identical to 6f88b3b (checked by a script). Helpers are in namespace `MoebiusSymmetry.Count`.
+- `#print axioms` for both: `[propext, Classical.choice, Quot.sound]`.
+- Build: `lake build` passes from a clean `.lake/build` (3669 jobs), with no warnings and no `sorry`.
+- Cited, not formalized: Klein's classification, the conjugation of an element of order `N` to `z ↦ ζz`, and the normality of `⟨z ↦ ζz⟩`, which together reduce `F` to normal forms. This is the hypothesis `hforms`. The geometry-to-algebra step is again a hypothesis (`hrot` for `ζ`, `hanti` for maps `az̄` in `F`).
+- How the formal statements differ from the note:
+  - `theorem4_long` asks that the rotations in `F` have order at most `N`. The note asks this of the whole holomorphic part. The two agree because the other holomorphic elements `b/z` have order 2 < N.
+  - `theorem4_short` is the group-theoretic content of part 1, stated for an abstract finite group `F` and a subgroup `H` of index ≤ 2.
+- Proof routes, compared with the note (statements unchanged):
+  - `theorem4_long` follows the note:
+    1. Lemma 2 gives `N` even and `N ≤ 2n − 2`.
+    2. A map `az̄` in `F` has square `z ↦ |a|²z`. Finiteness forces `|a| = 1`, and Lemma 3 then excludes the map.
+    3. `F` cannot contain both an `a/z̄` and a `b/z`, since their composite is `(a/b̄)z̄`.
+    4. The rotation parameters form a finite subgroup of `ℂˣ`, which is cyclic. So there are at most `N` of them.
+    5. The `b/z` (or the `a/z̄`) inject into the rotations by composing with a fixed one.
+  - `theorem4_short`: a cyclic `H` has an element of order `|H|`, and `DihedralGroup k` has the element `r 1` of order `k`. So `|H| ≤ 2N`, and `|F| = |H| · [F : H] ≤ 4N`.
+- Nothing failed. No statement of the note was found false.
