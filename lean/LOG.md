@@ -81,3 +81,16 @@
 - Not done: `C_Nh`, `S_2N`, the parity of `n` for `D_Nh`, and the sufficiency half of Theorem 17.
 - Build: `lake build` passes from a clean `.lake/build` (3671 jobs), with no warnings and no `sorry`. All 25 `#print axioms` lines show only standard axioms.
 - Nothing failed. No statement of the note was found false.
+
+## 2026-12-11: session 7 (M6, second part)
+
+- Branch `lean-m6b`, cut from `lean-m4-m6` at 3265902. It builds on `AxialStatements.lean`.
+- Froze `hAct`, `thm17_CNh`, `thm17_S2N`, `thm17_DNh_parity`, `thm20_S4` and `thm20_D2h` (commit c6efe5b), then proved them (commit 44ab45a).
+- Statements and `hAct` are identical to c6efe5b. Helpers are in namespace `MoebiusSymmetry.Horiz`.
+- A clean build passes (3672 jobs) with no warnings and no `sorry`. All 30 `#print axioms` lines show only standard axioms.
+- Proof routes follow the note:
+  - A rotation of order `N` has band `c = 0` or `c = N/2`.
+  - With `c = 0`: `N > n` contradicts Lemma 2; `N = n` and `N = n − 1` give a reflection by Lemma 15, which `hnoRefl` excludes. For `N = n − 1` this uses `p_{n−1,0} = ±p_{n,1}`, from `h_0` or from `h_{π/N}`.
+  - For the parity: with `h_0` of character 1, `-1` acts by `(-1)^{i+j}`, which is constant on the support. Then Lemma 14 (2) applies.
+  - For `S_2N`: `h²` is the rotation, so `c = 0` follows from the coefficients.
+- Nothing failed. No statement of the note was found false.

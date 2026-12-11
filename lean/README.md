@@ -51,3 +51,19 @@ podman volume create msc-lean-work
 ```bash
 COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v msc-lean-work:/home/lean/work msc-lean bash -lc 'mkdir -p work/msl && cd work/msl && tar -xf - && lake exe cache get && lake build'
 ```
+
+## M6, second part (necessity), 2026-12-11
+
+- **Proved (no `sorry`):** in `MoebiusSymmetry/HorizStatements.lean`, with the three standard axioms.
+  - `thm17_CNh` (type `C_Nh`): `N ≤ n − 2` with `N` odd or `n` even, or `N = 2m` with `m ≤ n − 2` and `m ≡ n (mod 2)`.
+  - `thm17_S2N` (type `S_2N`, `N ≥ 2`): `N ≤ n − 2`.
+  - `thm17_DNh_parity` (type `D_Nh` with `N` even): `n` is even.
+  - Theorem 20: `thm20_S4` (`n ≥ 4`) and `thm20_D2h` (`n` even).
+  - The new action is `hAct`, the action of `z ↦ ω/z̄`.
+- **Assumed, not proved (hypotheses):**
+  - Lemma 14 (1) for `h_0` (`hAct 1 n P = P`).
+  - Lemma 14 (2) (`hminus`: `-1` acts by `(-1)^n`).
+  - The character value `±1` of `h_{π/N}` (`hε`).
+  - "Full group" (`hnoRefl`).
+  - As before, the step from geometry to algebra.
+- **Derived, not assumed:** Lemma 14 (3) for `S_2N` (`c = 0`), from the coefficient action.
