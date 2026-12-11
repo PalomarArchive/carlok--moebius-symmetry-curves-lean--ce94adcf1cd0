@@ -1,0 +1,115 @@
+G,n,status,extra_symmetry
+T,2,no exact degree,
+T,3,irreducible,['Td']
+T,4,irreducible,['Td']
+T,5,no exact degree,
+T,6,irreducible,[]
+T,7,irreducible,[]
+T,8,irreducible,[]
+T,9,irreducible,[]
+T,10,irreducible,[]
+T,11,irreducible,[]
+T,12,irreducible,[]
+T,13,irreducible,[]
+T,14,irreducible,[]
+T,15,irreducible,[]
+T,16,irreducible,[]
+T,17,irreducible,[]
+T,18,irreducible,[]
+T,19,irreducible,[]
+T,20,irreducible,[]
+Td,2,no exact degree,
+Td,3,irreducible,[]
+Td,4,irreducible,[]
+Td,5,no exact degree,
+Td,6,irreducible,[]
+Td,7,irreducible,[]
+Td,8,irreducible,[]
+Td,9,irreducible,[]
+Td,10,irreducible,[]
+Td,11,irreducible,[]
+Td,12,irreducible,[]
+Td,13,irreducible,[]
+Td,14,irreducible,[]
+Td,15,irreducible,[]
+Td,16,irreducible,[]
+Td,17,irreducible,[]
+Td,18,irreducible,[]
+Td,19,irreducible,[]
+Td,20,irreducible,[]
+Th,2,no exact degree,
+Th,3,no exact degree,
+Th,4,irreducible,['Oh']
+Th,5,no exact degree,
+Th,6,irreducible,[]
+Th,7,no exact degree,
+Th,8,irreducible,[]
+Th,9,no exact degree,
+Th,10,irreducible,[]
+Th,11,no exact degree,
+Th,12,irreducible,[]
+Th,13,no exact degree,
+Th,14,irreducible,[]
+Th,15,no exact degree,
+Th,16,irreducible,[]
+Th,17,no exact degree,
+Th,18,irreducible,[]
+Th,19,no exact degree,
+Th,20,irreducible,[]
+O+,2,no exact degree,
+O+,3,no exact degree,
+O+,4,irreducible,['Oh']
+O+,5,no exact degree,
+O+,6,irreducible,['Oh']
+O+,7,no exact degree,
+O+,8,irreducible,['Oh']
+O+,9,irreducible,[]
+O+,10,irreducible,[]
+O+,11,no exact degree,
+O+,12,irreducible,[]
+O+,13,irreducible,[]
+O+,14,irreducible,[]
+O+,15,irreducible,[]
+O+,16,irreducible,[]
+O+,17,irreducible,[]
+O+,18,irreducible,[]
+O+,19,irreducible,[]
+O+,20,irreducible,[]
+O-,2,empty,
+O-,3,not certified,['Oh']
+O-,4,no exact degree,
+O-,5,no exact degree,
+O-,6,irreducible,[]
+O-,7,irreducible,[]
+O-,8,no exact degree,
+O-,9,irreducible,[]
+O-,10,irreducible,[]
+O-,11,irreducible,[]
+O-,12,irreducible,[]
+O-,13,irreducible,[]
+O-,14,irreducible,[]
+O-,15,irreducible,[]
+O-,16,irreducible,[]
+O-,17,irreducible,[]
+O-,18,irreducible,[]
+O-,19,irreducible,[]
+O-,20,irreducible,[]
+Oh,2,no exact degree,
+Oh,3,no exact degree,
+Oh,4,irreducible,[]
+Oh,5,no exact degree,
+Oh,6,irreducible,[]
+Oh,7,no exact degree,
+Oh,8,irreducible,[]
+Oh,9,no exact degree,
+Oh,10,irreducible,[]
+Oh,11,no exact degree,
+Oh,12,irreducible,[]
+Oh,13,no exact degree,
+Oh,14,irreducible,[]
+Oh,15,no exact degree,
+Oh,16,irreducible,[]
+Oh,17,no exact degree,
+Oh,18,irreducible,[]
+Oh,19,no exact degree,
+Oh,20,irreducible,[]

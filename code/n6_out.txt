@@ -1,0 +1,3 @@
+affine singular points of I6=1/7 on the quadric: ideal is (1): True
+degree in s of restriction to the conic at infinity: 12  ; repeated root ideal is (1): True
+exit 0

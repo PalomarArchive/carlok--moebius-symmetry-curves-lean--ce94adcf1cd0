@@ -1,0 +1,9 @@
+[1] dimension formula vs census: 2565 cases, 0 mismatches
+[2] N>=3: 5668 in-range cases with n<=40; dimension failures 0; certificate failures (n<=20) 0
+[3] small types: 360 cases; dimension failures 0; certificate failures (n<=20) 0
+[4] bound: N in 3..5 vs polyhedral holds for n > 15.98; small types vs all overgroups holds for n > 23.25
+[5] D2h: f=2*x**2 + 4*y**2 + 6*z**2 - 5, spectrum {2: 1, 4: 1, 6: 1, 5: 1}, exact degree True, irreducible True
+[5] D2d: f=x**2 + 3*y**2 + 2*z**2 + 2*z - 2, spectrum {1: 1, 3: 1, 2 - I: 1, 2 + I: 1}, exact degree True, irreducible True
+[5] C2v: f=x**2 + 4*y**2 + 2*z**2 + 2*z - 2, spectrum {1: 1, 4: 1, 2 - I: 1, 2 + I: 1}, exact degree True, irreducible True
+[5] Cs: f=2*x*y + 2*y + 5*z**2, spectrum {0: 3, 5: 1}, exact degree True, irreducible True, Jordan blocks [0, 0, 0, 5]
+total 69 s
