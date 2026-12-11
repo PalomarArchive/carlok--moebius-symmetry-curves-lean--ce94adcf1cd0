@@ -1,4 +1,4 @@
-import MoebiusSymmetry.SmallStatements
+import MoebiusSymmetry.Statements
 
 /-!
 # Frozen statements, milestone M6, first part (Section 6 of the note, necessity)

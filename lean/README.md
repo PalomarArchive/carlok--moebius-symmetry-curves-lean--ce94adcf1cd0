@@ -28,7 +28,7 @@ This folder holds the Lean 4 formalization of the note `paper/moebius_symmetry_b
 - **Assumed, not proved (M6):**
   - Lemma 14 (1) and (2), which need the dictionary between `P` and functions on the sphere. Lemma 14 (1), "a reflection has character `1`", enters as the hypotheses `antiSwap ω P = P`.
   - "`G_C` is exactly `C_N` or `D_N`" enters as hypotheses: no reflection `z ↦ ωz̄` and, for `C_N`, no `z ↦ κ/z` sends `P` to a multiple of `P`.
-- **Not attempted:** M5 (it waits for Carlo's decision), the sufficiency half of Theorem 17, and the necessity cases `C_Nh`, `S_2N` and the parity of `n` for `D_Nh`. The last two need Lemma 14 (2) and the action of `h`.
+- **Later work:** M5, M6 (second part) and the Theorem 21 arithmetic are in the sections below. The sufficiency halves of Theorems 17, 20 and 21 are not attempted (see the Theorem 21 section).
 
 See `PLAN.md` for the plan and `LOG.md` for the dated log.
 
@@ -52,6 +52,21 @@ podman volume create msc-lean-work
 COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v msc-lean-work:/home/lean/work msc-lean bash -lc 'mkdir -p work/msl && cd work/msl && tar -xf - && lake exe cache get && lake build'
 ```
 
+## M5 (Theorem 10, the table of `M(n)`), 2026-12-11
+
+- **Proved (no `sorry`):** `thm10_table` in `MoebiusSymmetry/TableStatements.lean`. It says `M(2) = 8`, `M(3) = 24`, `M(4) = M(8) = 48`, `M(n) = 120` for `n ∈ E`, and `M(n) = 4n` for every other `n ≥ 5`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+- **What is formalized:** the deduction in the note's proof of Theorem 10. `M(n)` is the supremum of the orders `k` with `Occ n k`. The cited inputs are fields of the hypothesis `TableHyp`, which is a theorem argument, not an axiom:
+  - `reduction`: Klein's classification and Theorem 4 (the bound for normal forms is proved in M2).
+  - `sharp`: Theorem 8 (proved in M3).
+  - `odd_order`: Corollary 6 (the odd-order bound is proved in M4).
+  - `obs1` to `obs4`: Lemma 11, from the invariant theory of the polyhedral groups (Klein, Goursat, Molien). It is cited; I found no Lean development of it.
+  - `exist_Td`, `exist_Oh`, `exist_Ih`: Lemma 12. It is cited and rests on Gröbner-basis computations for the three explicit curves and on Bertini's theorem (Jouanolou, Th. 6.3).
+- **Bertini, checked and not reused:** marcellop71/AbelianPetri (`CharZeroBertini.lean`) pins the same Lean (v4.35.0) and Mathlib (`56a0058`) as this project. Reusing it was not affordable:
+  - It proves a smoothness statement for base-point-free systems on schemes over `Spec ℂ`. The note needs irreducibility of the general member of a system without fixed components on `P¹ × P¹`.
+  - Bridging to this project's `MvPolynomial` model would require `P¹ × P¹` as a scheme and the sections of `O(n, n)`.
+  - It pulls in Stacks, MMP, Mordell and CA.
+- **Not attempted:** the three explicit curves (`xyz = 1/10`, `x⁴ + y⁴ + z⁴ = 3/5`, `I₆ = 1/7`). Their irreducibility is not cheap, because the note certifies it by Gröbner computations.
+
 ## M6, second part (necessity), 2026-12-11
 
 - **Proved (no `sorry`):** in `MoebiusSymmetry/HorizStatements.lean`, with the three standard axioms.
@@ -67,6 +82,16 @@ COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v m
   - "Full group" (`hnoRefl`).
   - As before, the step from geometry to algebra.
 - **Derived, not assumed:** Lemma 14 (3) for `S_2N` (`c = 0`), from the coefficient action.
+
+## Theorem 21, degree arithmetic, 2026-12-11
+
+- **Proved (no `sorry`):** in `MoebiusSymmetry/DegreeStatements.lean`, with the three standard axioms.
+  - `thm21_deg34`: `3α + 4β` takes every value except 1, 2 and 5.
+  - `thm21_I_list`: the degree list of type `I`.
+  - `thm21_Ih_list`: the degree list of type `I_h`.
+- **Cited, not formalized:** the structural part of Theorem 21's necessity, which runs through facts 1–3 of Section 5 (polyhedral invariant theory).
+- **Not attempted:** the sufficiency halves of Theorems 17, 20 and 21. They need Bertini, the dimension counts (Lemma 19) and arguments about general and real members of linear systems. With Bertini and the dimension counts as hypotheses, almost nothing would be left for Lean to check. The Python certificates stay outside Lean.
+- **Palomar:** see `PALOMAR_DRAFT.md`. It holds the findings and the draft layout; nothing is converted yet.
 
 ## lean-proof-guard
 
@@ -92,27 +117,3 @@ There is no `bwrap` in the container, so `kernel-check` ran with `--no-sandbox`;
 ```bash
 uvx --from git+https://github.com/carlok/lean-proof-guard@d2fff48b4596966544f686c52b9e8d2371d91133 lean-proof-guard env-audit --config ../lean-proof-guard.toml --json env-audit.json
 ```
-## M5 (Theorem 10, the table of `M(n)`), 2026-12-11
-
-- **Proved (no `sorry`):** `thm10_table` in `MoebiusSymmetry/TableStatements.lean`. It says `M(2) = 8`, `M(3) = 24`, `M(4) = M(8) = 48`, `M(n) = 120` for `n ∈ E`, and `M(n) = 4n` for every other `n ≥ 5`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-- **What is formalized:** the deduction in the note's proof of Theorem 10. `M(n)` is the supremum of the orders `k` with `Occ n k`. The cited inputs are fields of the hypothesis `TableHyp`, which is a theorem argument, not an axiom:
-  - `reduction`: Klein's classification and Theorem 4 (the bound for normal forms is proved in M2).
-  - `sharp`: Theorem 8 (proved in M3).
-  - `odd_order`: Corollary 6 (the odd-order bound is proved in M4).
-  - `obs1` to `obs4`: Lemma 11, from the invariant theory of the polyhedral groups (Klein, Goursat, Molien). It is cited; I found no Lean development of it.
-  - `exist_Td`, `exist_Oh`, `exist_Ih`: Lemma 12. It is cited and rests on Gröbner-basis computations for the three explicit curves and on Bertini's theorem (Jouanolou, Th. 6.3).
-- **Bertini, checked and not reused:** marcellop71/AbelianPetri (`CharZeroBertini.lean`) pins the same Lean (v4.35.0) and Mathlib (`56a0058`) as this project. Reusing it was not affordable:
-  - It proves a smoothness statement for base-point-free systems on schemes over `Spec ℂ`. The note needs irreducibility of the general member of a system without fixed components on `P¹ × P¹`.
-  - Bridging to this project's `MvPolynomial` model would require `P¹ × P¹` as a scheme and the sections of `O(n, n)`.
-  - It pulls in Stacks, MMP, Mordell and CA.
-- **Not attempted:** the three explicit curves (`xyz = 1/10`, `x⁴ + y⁴ + z⁴ = 3/5`, `I₆ = 1/7`). Their irreducibility is not cheap, because the note certifies it by Gröbner computations.
-
-## Theorem 21, degree arithmetic, 2026-12-11
-
-- **Proved (no `sorry`):** in `MoebiusSymmetry/DegreeStatements.lean`, with the three standard axioms.
-  - `thm21_deg34`: `3α + 4β` takes every value except 1, 2 and 5.
-  - `thm21_I_list`: the degree list of type `I`.
-  - `thm21_Ih_list`: the degree list of type `I_h`.
-- **Cited, not formalized:** the structural part of Theorem 21's necessity, which runs through facts 1–3 of Section 5 (polyhedral invariant theory).
-- **Not attempted:** the sufficiency halves of Theorems 17, 20 and 21. They need Bertini, the dimension counts (Lemma 19) and arguments about general and real members of linear systems. With Bertini and the dimension counts as hypotheses, almost nothing would be left for Lean to check. The Python certificates stay outside Lean.
-- **Palomar:** see `PALOMAR_DRAFT.md`. It holds the findings and the draft layout; nothing is converted yet.

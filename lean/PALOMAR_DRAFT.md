@@ -32,12 +32,10 @@ The import closure inside curve-symmetry-lean (109 files in all):
   `Elimination`, `Irreducibility`, `RealLocus`.
 - **M3** (`SharpStatements`) also imports `RealLocus` and `FamilyDihedral`. Its closure is
   48 files and 5,728 lines.
-- **M2, M4 and M6 as the files stand** import M3: `CountStatements` imports `SharpStatements`,
-  `SmallStatements` imports `CountStatements`, and the M6 files import `SmallStatements`. So they
-  also bring the 48-file closure. Mathematically M4 and M6 use only M1 (`lemma2_long`,
-  `lemma3_norefl`, the coefficient lemmas). Cutting the imports
-  `SmallStatements → CountStatements` (and M2's use of M3's sphere maps, if separable) would
-  bring them back to the 5-file closure. That restructures imports only; no statement changes.
+- **M2** imports M3: `CountStatements` uses M3's `sphereConjPerm` in its definitions, so M2 brings
+  the 48-file closure.
+- **M4 and M6** import only M1 on `lean-integrate` (the imports were cut on 2026-12-11, with no
+  statement change), so they need only the 5-file closure.
 - **M5 and Theorem 21 arithmetic** (`TableStatements`, `DegreeStatements`) use only Mathlib.
 
 ## 2. Options for the dependency (Carlo to choose)
@@ -54,7 +52,7 @@ The import closure inside curve-symmetry-lean (109 files in all):
   Corollary 6). Convert later. Little to judge, and Corollary 6 would need splitting out of
   `SmallStatements`, which imports `CountStatements`.
 
-Recommendation: A, if Carlo is willing to touch curve-symmetry-lean. Otherwise B with the 5-file
+Carlo chose A on 2026-12-11. Original recommendation: A, if Carlo is willing to touch curve-symmetry-lean. Otherwise B with the 5-file
 closure. That also means cutting the imports through M3 (§1) and keeping M3, and possibly M2,
 out of the first submission.
 

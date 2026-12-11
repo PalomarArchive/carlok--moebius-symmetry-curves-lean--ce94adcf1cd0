@@ -7,7 +7,7 @@ import MoebiusSymmetry.HorizStatements
 import MoebiusSymmetry.TableStatements
 import MoebiusSymmetry.DegreeStatements
 
-/-! Prints the axioms of the M1 to M4 and M6 (first part) results at build time. -/
+/-! Prints the axioms of the M1 to M6 results and of the Theorem 21 arithmetic at build time. -/
 
 #print axioms MoebiusSymmetry.support_symm_of_dagger
 #print axioms MoebiusSymmetry.lemma1_supp

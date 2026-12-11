@@ -1,5 +1,6 @@
-import MoebiusSymmetry.CountStatements
+import MoebiusSymmetry.Statements
 import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
 /-!
 # Frozen statements, milestone M4 (Corollary 6 of the note, `small`)
