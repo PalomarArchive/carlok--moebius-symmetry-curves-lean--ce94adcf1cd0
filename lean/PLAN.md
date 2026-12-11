@@ -49,6 +49,10 @@ Caveat: the dependency uses flat module names (`import RotationSupport`), so our
 
 The step from geometry to algebra ("the map preserves C, so the transformed polynomial is μP") is a hypothesis in M1, as the onboarding prompt specifies. I checked every statement against the note's proofs and found none false.
 
+## Status
+
+M1 is proved (2026-12-11); see `LOG.md`. The Eisenstein route for M3 was approved by Carlo on 2026-12-11.
+
 ## Order of work after approval
 
 M1 proofs, then M3 (Eisenstein, symmetries), M2, M4, M6 algebra (Lemmas 15, 16). M5 waits for Carlo's decision. Adding a Lean job to CI also waits for his approval.

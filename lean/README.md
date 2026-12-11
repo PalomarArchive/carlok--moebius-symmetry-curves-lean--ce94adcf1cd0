@@ -4,8 +4,8 @@ This folder holds the Lean 4 formalization of the note `paper/moebius_symmetry_b
 
 ## Status (2026-12-11)
 
-- **Proved:** nothing yet.
-- **Stated (frozen, proofs are `sorry`):** milestone M1, Lemmas 1–3 of the note and the symmetric-support remark of Section 1. See `MoebiusSymmetry/Statements.lean`.
+- **Proved (M1, no `sorry`):** Lemmas 1–3 of the note and the symmetric-support remark of Section 1, in their algebraic form: `support_symm_of_dagger`, `lemma1_supp`, `lemma2_long`, `lemma3_norefl` in `MoebiusSymmetry/Statements.lean`. Axioms: `propext`, `Classical.choice`, `Quot.sound` only (printed by `MoebiusSymmetry/Axioms.lean` at build time).
+- **Assumed, not proved:** the step from geometry to algebra. M1 takes "the map transforms `P` into `μP`" as a hypothesis; that a map preserving the curve does this is not formalized.
 - **Not attempted:** M2–M6.
 
 See `PLAN.md` for the plan and `LOG.md` for the dated log.
