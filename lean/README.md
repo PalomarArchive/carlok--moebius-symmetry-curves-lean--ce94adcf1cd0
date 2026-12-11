@@ -67,3 +67,28 @@ COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v m
   - "Full group" (`hnoRefl`).
   - As before, the step from geometry to algebra.
 - **Derived, not assumed:** Lemma 14 (3) for `S_2N` (`c = 0`), from the coefficient action.
+
+## lean-proof-guard
+
+[lean-proof-guard](https://github.com/carlok/lean-proof-guard) (Apache-2.0) is pinned at commit
+`d2fff48b4596966544f686c52b9e8d2371d91133` and configured by `lean-proof-guard.toml` at the
+repository root. The Lake package directory is `lean/`. The workflow is
+`.github/workflows/lean-proof-guard.yml`; `checks.yml` is unchanged.
+
+- **env-audit:** audits every declaration of `MoebiusSymmetry` and `MoebiusSymmetry.*`, runs the self-test, and replays the headline `#print axioms` lines in `MoebiusSymmetry/Axioms.lean`.
+- **kernel-check:** `lake check`, a clean build plus a kernel replay. Because this is a Mathlib project, it runs on pushes to `main` and on manual runs.
+- **comparator:** off until `Challenge.lean` exists. It will be turned on during the Palomar conversion.
+
+Local run, 2026-12-11, in Podman (Linux, 11 CPUs, 16 GB), at `main` 9a29138 with this configuration.
+There is no `bwrap` in the container, so `kernel-check` ran with `--no-sandbox`; the sandboxed run happens in CI.
+
+| Check | Result |
+|---|---|
+| env-audit | 250 declarations in 6 modules, 0 violations; closure 52,020 constants, axioms `propext`, `Classical.choice`, `Quot.sound` |
+| self-test | 13 of 13 planted violations found |
+| headline axioms | 14 theorems, 0 failures |
+| kernel-check (`--no-sandbox`) | `lake check` on `MoebiusSymmetry` accepted by Lean's kernel, standard axioms; 53 min 35 s; container peak 5.5 GB; Mathlib oleans reused locally, not rebuilt |
+
+```bash
+uvx --from git+https://github.com/carlok/lean-proof-guard@d2fff48b4596966544f686c52b9e8d2371d91133 lean-proof-guard env-audit --config ../lean-proof-guard.toml --json env-audit.json
+```

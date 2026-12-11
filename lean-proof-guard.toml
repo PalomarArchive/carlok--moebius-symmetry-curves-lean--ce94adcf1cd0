@@ -1,0 +1,22 @@
+# lean-proof-guard configuration (https://github.com/carlok/lean-proof-guard, Apache-2.0).
+# Called from .github/workflows/lean-proof-guard.yml at commit d2fff48. Unknown keys are an error.
+
+[project]
+# The Lake package is lean/, not the repository root. The guard runs every command from it, so
+# the paths below (headline_audit_file) are relative to lean/.
+lake_package_directory = "lean"
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+
+[env_audit]
+# Every declaration of MoebiusSymmetry and MoebiusSymmetry.* (the default prefixes are the roots).
+# curve_symmetry, the pinned dependency, is loaded but not audited here.
+roots = ["MoebiusSymmetry"]
+headline_audit_file = "MoebiusSymmetry/Axioms.lean"
+self_test = true
+
+[comparator]
+# No Challenge.lean yet. Turned on as part of the Palomar conversion, which needs Carlo's approval.
+enabled = false
+
+[kernel_check]
+# Mathlib project: by default this runs on pushes to main and manual runs, with 24 GB of swap.
