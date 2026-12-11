@@ -34,3 +34,18 @@ podman volume create msc-lean-work
 ```bash
 COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v msc-lean-work:/home/lean/work msc-lean bash -lc 'mkdir -p work/msl && cd work/msl && tar -xf - && lake exe cache get && lake build'
 ```
+
+## M5 (Theorem 10, the table of `M(n)`), 2026-12-11
+
+- **Proved (no `sorry`):** `thm10_table` in `MoebiusSymmetry/TableStatements.lean`. It says `M(2) = 8`, `M(3) = 24`, `M(4) = M(8) = 48`, `M(n) = 120` for `n ∈ E`, and `M(n) = 4n` for every other `n ≥ 5`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+- **What is formalized:** the deduction in the note's proof of Theorem 10. `M(n)` is the supremum of the orders `k` with `Occ n k`. The cited inputs are fields of the hypothesis `TableHyp`, which is a theorem argument, not an axiom:
+  - `reduction`: Klein's classification and Theorem 4 (the bound for normal forms is proved in M2).
+  - `sharp`: Theorem 8 (proved in M3).
+  - `odd_order`: Corollary 6 (the odd-order bound is proved in M4).
+  - `obs1` to `obs4`: Lemma 11, from the invariant theory of the polyhedral groups (Klein, Goursat, Molien). It is cited; I found no Lean development of it.
+  - `exist_Td`, `exist_Oh`, `exist_Ih`: Lemma 12. It is cited and rests on Gröbner-basis computations for the three explicit curves and on Bertini's theorem (Jouanolou, Th. 6.3).
+- **Bertini, checked and not reused:** marcellop71/AbelianPetri (`CharZeroBertini.lean`) pins the same Lean (v4.35.0) and Mathlib (`56a0058`) as this project. Reusing it was not affordable:
+  - It proves a smoothness statement for base-point-free systems on schemes over `Spec ℂ`. The note needs irreducibility of the general member of a system without fixed components on `P¹ × P¹`.
+  - Bridging to this project's `MvPolynomial` model would require `P¹ × P¹` as a scheme and the sections of `O(n, n)`.
+  - It pulls in Stacks, MMP, Mordell and CA.
+- **Not attempted:** the three explicit curves (`xyz = 1/10`, `x⁴ + y⁴ + z⁴ = 3/5`, `I₆ = 1/7`). Their irreducibility is not cheap, because the note certifies it by Gröbner computations.

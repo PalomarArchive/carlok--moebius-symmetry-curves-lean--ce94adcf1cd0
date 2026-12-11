@@ -57,3 +57,14 @@
     5. The `b/z` (or the `a/z̄`) inject into the rotations by composing with a fixed one.
   - `theorem4_short`: a cyclic `H` has an element of order `|H|`, and `DihedralGroup k` has the element `r 1` of order `k`. So `|H| ≤ 2N`, and `|F| = |H| · [F : H] ≤ 4N`.
 - Nothing failed. No statement of the note was found false.
+
+## 2026-12-11: session 6 (M5, Theorem 10)
+
+- Carlo's words, relayed by the coordinating session: "look around out of mathlib first then go if not", then "Finish M5 first". Work is on local branch `lean-m5`, cut from `main` at 9a29138.
+- Bertini outside Mathlib: marcellop71/AbelianPetri has the same Lean and Mathlib pins as this project, but its Bertini is a smoothness statement for base-point-free systems on schemes over `Spec ℂ`. The bridge to `MvPolynomial (Fin 2) ℂ` and the extra dependencies (Stacks, MMP, Mordell, CA) are not affordable, so Bertini is a cited hypothesis. I found no polyhedral invariant theory in Lean.
+- Froze `thm10_table` and its inputs (`PolyType`, `InS`, `tableE`, `TableHyp`, `maxOrder`) in `MoebiusSymmetry/TableStatements.lean` (commit f3c1ea4).
+- Proved `thm10_table` (commit 4afcda3). Statement and definitions are identical to f3c1ea4 (checked by script). Helpers are in namespace `MoebiusSymmetry.Table`. The proof is the note's case analysis: `S ∩ [0, 30) = {0} ∪ E`, and the bound `4n` beats every allowed polyhedral order outside `E ∪ {2, 3, 4, 8}`.
+- Lemma 11 and Lemma 12 are hypotheses (fields of `TableHyp`). The three explicit curves were not attempted, because their irreducibility needs Gröbner computations.
+- The module imports only `Mathlib.Order.Lattice.Nat` and `Mathlib.Algebra.Group.Nat.Even`. A first build with `import Mathlib` was killed (exit 137).
+- Build: `lake build` passes from a clean `.lake/build` (3670 jobs), with no warnings and no `sorry`. `#print axioms MoebiusSymmetry.thm10_table` shows `[propext, Classical.choice, Quot.sound]`.
+- Nothing failed. No statement of the note was found false.
