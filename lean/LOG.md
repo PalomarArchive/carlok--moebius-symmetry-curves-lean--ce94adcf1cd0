@@ -57,3 +57,40 @@
     5. The `b/z` (or the `a/z̄`) inject into the rotations by composing with a fixed one.
   - `theorem4_short`: a cyclic `H` has an element of order `|H|`, and `DihedralGroup k` has the element `r 1` of order `k`. So `|H| ≤ 2N`, and `|F| = |H| · [F : H] ≤ 4N`.
 - Nothing failed. No statement of the note was found false.
+
+## 2026-12-11: session 5 (M4, Corollary 6; M6, first part)
+
+- Carlo's words, relayed by the coordinating session: "Continue with M4 and so on". The coordinating session read this as M4, then M6 (the necessity half of Section 6), not M5. Work is on local branch `lean-m4-m6`, cut from `main` at 9a29138.
+- M4: statements frozen in `MoebiusSymmetry/SmallStatements.lean` (commit f890582), then proved (commit a2e9e27).
+  - Statements are identical to f890582 (checked by script). Helpers are in namespace `MoebiusSymmetry.Small`.
+  - The 3-cycle and 5-cycle are written as products of swaps.
+  - Klein's classification (`hklein`) and the geometric Theorem 4 bound (`hthm4`) are cited hypotheses.
+- M6, first part: statements frozen in `MoebiusSymmetry/AxialStatements.lean` (commit 481b62d), then proved (commit b70cb7c).
+  - Statements and `invAct` are identical to 481b62d (checked by script). Helpers are in namespace `MoebiusSymmetry.Axial`.
+  - Proof routes follow the note:
+    - Lemma 14 (4) compares the `(j,i)` coefficients of the two reflections, which gives `ζ^{i-j} = 1`.
+    - Lemma 16 uses `long_core` to show that the support is `{(m,0), (n,1), (0,m), (1,n)}`.
+      - `a ≠ 0`: otherwise `degreeOf X < n`.
+      - `b ≠ 0`: otherwise `P = X^m A(XY) + Y^m (c·A)(XY)`, which is reducible.
+      - `κ` is an `m`-th root of `r^{m+1} b̄/a` with `r = |a|/|b|`, and `λ = r^{m+1}`.
+    - Theorem 17, `C_N` and `D_N`, splits into three cases:
+      - `N < n`: the bound holds directly.
+      - `N = n` with `N` odd: `c = 0`, and Lemma 15 gives a reflection, which is excluded.
+      - `N > n`: Lemma 2 applies; for `C_N`, `N = 2n − 2` is excluded by Lemma 16.
+  - Lemma 14 (1) and (2) are hypotheses, as agreed. "No extra reflection or inversion" is a hypothesis of `thm17_CN` and `thm17_DN`.
+- Not done: `C_Nh`, `S_2N`, the parity of `n` for `D_Nh`, and the sufficiency half of Theorem 17.
+- Build: `lake build` passes from a clean `.lake/build` (3671 jobs), with no warnings and no `sorry`. All 25 `#print axioms` lines show only standard axioms.
+- Nothing failed. No statement of the note was found false.
+
+## 2026-12-11: session 7 (M6, second part)
+
+- Branch `lean-m6b`, cut from `lean-m4-m6` at 3265902. It builds on `AxialStatements.lean`.
+- Froze `hAct`, `thm17_CNh`, `thm17_S2N`, `thm17_DNh_parity`, `thm20_S4` and `thm20_D2h` (commit c6efe5b), then proved them (commit 44ab45a).
+- Statements and `hAct` are identical to c6efe5b. Helpers are in namespace `MoebiusSymmetry.Horiz`.
+- A clean build passes (3672 jobs) with no warnings and no `sorry`. All 30 `#print axioms` lines show only standard axioms.
+- Proof routes follow the note:
+  - A rotation of order `N` has band `c = 0` or `c = N/2`.
+  - With `c = 0`: `N > n` contradicts Lemma 2; `N = n` and `N = n − 1` give a reflection by Lemma 15, which `hnoRefl` excludes. For `N = n − 1` this uses `p_{n−1,0} = ±p_{n,1}`, from `h_0` or from `h_{π/N}`.
+  - For the parity: with `h_0` of character 1, `-1` acts by `(-1)^{i+j}`, which is constant on the support. Then Lemma 14 (2) applies.
+  - For `S_2N`: `h²` is the rotation, so `c = 0` follows from the coefficients.
+- Nothing failed. No statement of the note was found false.
