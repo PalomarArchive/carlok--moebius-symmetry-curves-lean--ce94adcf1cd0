@@ -4,7 +4,9 @@ import Mathlib.Algebra.Group.Nat.Even
 /-!
 # Frozen statements, milestone M5 (Section 5 of the note, Theorem 10)
 
-Frozen on 2026-12-11, before any proof. Rule 5 of `ONBOARDING_PROMPT.md`: a
+Frozen on 2026-12-11 (commit f3c1ea4), before any proof. The statement and the
+definitions are unchanged since; only the proof body and the helpers in namespace
+`MoebiusSymmetry.Table` were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
 frozen statement that turns out false is dropped and reported, never silently
 edited.
 
@@ -93,6 +95,42 @@ structure TableHyp (Occ : ℕ → ℕ → Prop) (Poly : ℕ → PolyType → Pro
 bidegree `(n, n)`. -/
 noncomputable def maxOrder (Occ : ℕ → ℕ → Prop) (n : ℕ) : ℕ := sSup {k | Occ n k}
 
+/-! ## Proof helpers (added after freezing) -/
+
+namespace Table
+
+lemma inS_small {n : ℕ} (h : InS n) (hn : n < 30) : n = 0 ∨ n ∈ tableE := by
+  obtain ⟨a, b, rfl⟩ := h
+  obtain rfl | rfl | rfl | rfl | rfl : a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 4 := by omega
+  all_goals
+    obtain rfl | rfl | rfl : b = 0 ∨ b = 1 ∨ b = 2 := by omega
+  all_goals first | omega | simp [tableE]
+
+lemma inS_of_mem {n : ℕ} (hn : n ∈ tableE) : InS n := by
+  simp only [tableE, Finset.mem_insert, Finset.mem_singleton] at hn
+  rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  exacts [⟨1, 0, rfl⟩, ⟨0, 1, rfl⟩, ⟨2, 0, rfl⟩, ⟨1, 1, rfl⟩, ⟨3, 0, rfl⟩, ⟨0, 2, rfl⟩,
+    ⟨2, 1, rfl⟩, ⟨4, 0, rfl⟩, ⟨1, 2, rfl⟩, ⟨3, 1, rfl⟩]
+
+lemma range_of_mem {n : ℕ} (hn : n ∈ tableE) : 6 ≤ n ∧ n ≤ 28 := by
+  simp only [tableE, Finset.mem_insert, Finset.mem_singleton] at hn
+  omega
+
+lemma maxOrder_eq {Occ : ℕ → ℕ → Prop} {n m : ℕ} (hm : Occ n m)
+    (hub : ∀ k, Occ n k → k ≤ m) : maxOrder Occ n = m :=
+  le_antisymm (csSup_le ⟨m, hm⟩ hub) (le_csSup ⟨m, hub⟩ hm)
+
+lemma upper {Occ : ℕ → ℕ → Prop} {Poly : ℕ → PolyType → Prop} (hyp : TableHyp Occ Poly)
+    {n m : ℕ} (hn : 2 ≤ n) (h4 : 4 * n ≤ m) (hpoly : ∀ t, Poly n t → t.order ≤ m) :
+    ∀ k, Occ n k → k ≤ m := by
+  intro k hk
+  rcases hyp.reduction n k hn hk with h | ⟨t, ht, rfl⟩
+  · omega
+  · exact hpoly t ht
+
+end Table
+
+open Table in
 /-- Theorem 10: `M(2) = 8`, `M(3) = 24`, `M(4) = M(8) = 48`, `M(n) = 120` for
 `n ∈ E`, and `M(n) = 4n` for every other `n ≥ 5`. -/
 theorem thm10_table {Occ : ℕ → ℕ → Prop} {Poly : ℕ → PolyType → Prop}
@@ -100,6 +138,71 @@ theorem thm10_table {Occ : ℕ → ℕ → Prop} {Poly : ℕ → PolyType → Pr
     maxOrder Occ 2 = 8 ∧ maxOrder Occ 3 = 24 ∧ maxOrder Occ 4 = 48 ∧ maxOrder Occ 8 = 48 ∧
       (∀ n ∈ tableE, maxOrder Occ n = 120) ∧
       (∀ n : ℕ, 5 ≤ n → n ∉ tableE → n ≠ 8 → maxOrder Occ n = 4 * n) := by
-  sorry
+  have hord : ∀ t : PolyType, t.order ≤ 120 := by intro t; cases t <;> decide
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · refine maxOrder_eq (hyp.sharp 2 le_rfl) (upper hyp le_rfl le_rfl fun t ht => ?_)
+    have h5 := hyp.odd_order 2 t ht
+    cases t <;> simp [PolyType.oddOrder] at h5
+  · refine maxOrder_eq (hyp.poly_occ 3 .Td hyp.exist_Td)
+      (upper hyp (by omega) (by omega) fun t ht => ?_)
+    have h5 := hyp.odd_order 3 t ht
+    cases t
+    · decide
+    · decide
+    · decide
+    · decide
+    · exact absurd (hyp.obs4 3 ht) (by decide)
+    · simp [PolyType.oddOrder] at h5
+    · simp [PolyType.oddOrder] at h5
+  · refine maxOrder_eq (hyp.poly_occ 4 .Oh (hyp.exist_Oh 4 le_rfl ⟨2, rfl⟩))
+      (upper hyp (by omega) (by omega) fun t ht => ?_)
+    have h5 := hyp.odd_order 4 t ht
+    cases t <;> first | decide | simp [PolyType.oddOrder] at h5
+  · refine maxOrder_eq (hyp.poly_occ 8 .Oh (hyp.exist_Oh 8 (by omega) ⟨4, rfl⟩))
+      (upper hyp (by omega) (by omega) fun t ht => ?_)
+    have h8 : ¬ InS 8 := fun h => by
+      rcases inS_small h (by omega) with h | h
+      · omega
+      · simp [tableE] at h
+    cases t
+    · decide
+    · decide
+    · decide
+    · decide
+    · decide
+    · rcases hyp.obs2 8 .I ht rfl with h | ⟨h, -⟩
+      · exact absurd h h8
+      · omega
+    · exact absurd (hyp.obs3 8 ht).2 h8
+  · intro n hn
+    have hr := range_of_mem hn
+    refine maxOrder_eq (hyp.poly_occ n .Ih (hyp.exist_Ih n hr.1 (inS_of_mem hn)))
+      (upper hyp (by omega) (by show 4 * n ≤ 120; omega) fun t _ => hord t)
+  · intro n hn5 hnE hn8
+    refine maxOrder_eq (hyp.sharp n (by omega)) (upper hyp (by omega) le_rfl fun t ht => ?_)
+    have hn5' : n ≠ 5 := by rintro rfl; exact hyp.obs1 t ht
+    have hsmall : ∀ {k : ℕ}, InS k → k < 30 → 5 ≤ k → k ∉ tableE → False := by
+      intro k hk hk30 hk5 hkE
+      rcases inS_small hk hk30 with h | h
+      · omega
+      · exact hkE h
+    cases t
+    · show 12 ≤ 4 * n; omega
+    · show 24 ≤ 4 * n; omega
+    · show 24 ≤ 4 * n; omega
+    · show 24 ≤ 4 * n; omega
+    · show 48 ≤ 4 * n
+      have he := Nat.even_iff.mp (hyp.obs4 n ht)
+      by_contra hlt
+      have : n = 6 ∨ n = 10 := by omega
+      rcases this with rfl | rfl <;> exact hnE (by simp [tableE])
+    · show 60 ≤ 4 * n
+      rcases hyp.obs2 n .I ht rfl with h | ⟨h, -⟩
+      · by_contra hlt
+        exact hsmall h (by omega) hn5 hnE
+      · omega
+    · show 120 ≤ 4 * n
+      by_contra hlt
+      exact hsmall (hyp.obs3 n ht).2 (by omega) hn5 hnE
 
 end MoebiusSymmetry
