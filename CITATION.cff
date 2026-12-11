@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "The largest Möbius symmetry group of a real curve of bidegree (n,n) on the ellipsoid"
+authors:
+  - family-names: Perassi
+    given-names: Carlo
+version: 0.1.0
+date-released: 2026-12-11
+repository-code: "https://github.com/carlok/moebius-symmetry-curves-lean"
+url: "https://github.com/carlok/moebius-symmetry-curves-lean"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Draft note and scripts on the finite groups of Möbius and anti-Möbius maps
+  that occur as the full symmetry group of a real curve of bidegree (n,n) on
+  the ellipsoid. Not refereed by humans. Prepared with AI assistance (Claude).

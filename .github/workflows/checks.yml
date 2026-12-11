@@ -1,0 +1,45 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    container: docker.io/library/python:3.13-slim
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install requirements
+        run: pip install --no-cache-dir -r requirements.txt
+      - name: classification_checks.py
+        working-directory: code
+        run: |
+          python3 classification_checks.py | tee /tmp/classification_checks.out
+          # compare with the committed log, ignoring the timing line
+          diff <(grep -v '^total .* s$' classification_checks.log) <(grep -v '^total .* s$' /tmp/classification_checks.out)
+        shell: bash
+      - name: polyhedral_full_groups.py
+        working-directory: code
+        run: |
+          python3 polyhedral_full_groups.py | tee /tmp/polyhedral_full_groups.out
+          diff polyhedral_full_groups.log /tmp/polyhedral_full_groups.out
+        shell: bash
+
+  paper:
+    runs-on: ubuntu-latest
+    container: docker.io/texlive/texlive:TL2025-historic
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build PDF (pdflatex, twice)
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error moebius_symmetry_bound.tex
+          pdflatex -interaction=nonstopmode -halt-on-error moebius_symmetry_bound.tex
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: moebius_symmetry_bound
+          path: paper/moebius_symmetry_bound.pdf
