@@ -1,2 +1,3 @@
 import MoebiusSymmetry.Statements
+import MoebiusSymmetry.SharpStatements
 import MoebiusSymmetry.Axioms
