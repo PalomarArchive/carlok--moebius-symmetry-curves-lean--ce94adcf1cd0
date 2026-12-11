@@ -68,3 +68,15 @@
 - The module imports only `Mathlib.Order.Lattice.Nat` and `Mathlib.Algebra.Group.Nat.Even`. A first build with `import Mathlib` was killed (exit 137).
 - Build: `lake build` passes from a clean `.lake/build` (3670 jobs), with no warnings and no `sorry`. `#print axioms MoebiusSymmetry.thm10_table` shows `[propext, Classical.choice, Quot.sound]`.
 - Nothing failed. No statement of the note was found false.
+
+## 2026-12-11: session 7 (Theorem 21 arithmetic; Palomar investigation)
+
+- Carlo's words, relayed by the coordinating session: "go as far as possible in the M series ... at the end of the sequence be ready to tune the repo into a Palomar ready repo". The M6 second part is on branch `lean-m6b`; its LOG entry is there.
+- Theorem 21: froze `thm21_deg34`, `thm21_I_list` and `thm21_Ih_list` (commit 746f59e) and proved them (commit 23db2b4). Statements are identical to the frozen commit. A clean build passes (3671 jobs) with no warnings and only standard axioms.
+- Sufficiency halves: not attempted (see README).
+- Palomar, investigation only (commit eef9c6f, `PALOMAR_DRAFT.md`):
+  - A `module` file can import Mathlib at `56a0058`.
+  - It cannot import curve-symmetry-lean or our own non-module files: Lean reports `cannot import non-module ... from module`.
+  - The toolchain v4.35.0 bundles `lake comparator`, `nanoda_bin` and `con-ron`.
+  - M1 needs 5 curve-symmetry-lean files. Anything importing M3 needs 48.
+- Nothing failed. No statement of the note was found false.

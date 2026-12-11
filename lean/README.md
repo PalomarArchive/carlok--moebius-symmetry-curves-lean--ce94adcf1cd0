@@ -49,3 +49,13 @@ COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v m
   - Bridging to this project's `MvPolynomial` model would require `P¹ × P¹` as a scheme and the sections of `O(n, n)`.
   - It pulls in Stacks, MMP, Mordell and CA.
 - **Not attempted:** the three explicit curves (`xyz = 1/10`, `x⁴ + y⁴ + z⁴ = 3/5`, `I₆ = 1/7`). Their irreducibility is not cheap, because the note certifies it by Gröbner computations.
+
+## Theorem 21, degree arithmetic, 2026-12-11
+
+- **Proved (no `sorry`):** in `MoebiusSymmetry/DegreeStatements.lean`, with the three standard axioms.
+  - `thm21_deg34`: `3α + 4β` takes every value except 1, 2 and 5.
+  - `thm21_I_list`: the degree list of type `I`.
+  - `thm21_Ih_list`: the degree list of type `I_h`.
+- **Cited, not formalized:** the structural part of Theorem 21's necessity, which runs through facts 1–3 of Section 5 (polyhedral invariant theory).
+- **Not attempted:** the sufficiency halves of Theorems 17, 20 and 21. They need Bertini, the dimension counts (Lemma 19) and arguments about general and real members of linear systems. With Bertini and the dimension counts as hypotheses, almost nothing would be left for Lean to check. The Python certificates stay outside Lean.
+- **Palomar:** see `PALOMAR_DRAFT.md`. It holds the findings and the draft layout; nothing is converted yet.
