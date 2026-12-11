@@ -4,4 +4,6 @@ import MoebiusSymmetry.CountStatements
 import MoebiusSymmetry.SmallStatements
 import MoebiusSymmetry.AxialStatements
 import MoebiusSymmetry.HorizStatements
+import MoebiusSymmetry.TableStatements
+import MoebiusSymmetry.DegreeStatements
 import MoebiusSymmetry.Axioms
