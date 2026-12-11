@@ -11,7 +11,24 @@ This folder holds the Lean 4 formalization of the note `paper/moebius_symmetry_b
   - `theorem4_long` (part 2): let `F` be a finite set of sphere maps of the forms `z ↦ az`, `a/z`, `a z̄`, `a/z̄`, closed under composition. Suppose it contains `z ↦ ζz` with `ζ` primitive of order `N > n`, and every rotation in `F` has order at most `N`. Then `N` is even, `N ≤ 2n − 2` and `|F| ≤ 2N ≤ 4n − 4`.
   - `theorem4_short` (part 1, group theory): let `H` be the holomorphic part, of index at most 2 in `F`. If `H` is cyclic or dihedral with element orders at most `N`, then `|F| ≤ 4N`.
 - **Cited, not formalized (M2):** the reduction to these normal forms. This covers Klein's classification of finite Möbius groups, the conjugation of an element of order `N` to `z ↦ ζz`, and the normality of `⟨z ↦ ζz⟩` in `F`, which make every element of `F` preserve `{0, ∞}`. `theorem4_long` takes the normal forms as the hypothesis `hforms`. As in M1, "the map transforms `P` into a multiple of `P`" is a hypothesis (`hrot`, `hanti`).
-- **Not attempted:** M4, M5, M6.
+- **Proved (M4, no `sorry`):** Corollary 6 (small cases), in `MoebiusSymmetry/SmallStatements.lean`; same three axioms.
+  - `cor6_no_odd_rotation`: a rotation of odd order `N` that preserves `C` has `N ≤ n` (from Lemma 2).
+  - `cor6_odd_order_holomorphic`: an element of odd order has character `1`.
+  - `cor6_no_polyhedral`: if every element of odd order in `H` has order at most `n`, then `H` is not `A₄` or `S₄` when `n ≤ 2`, and not `A₅` when `n ≤ 4`. These groups have elements of order 3 and 5.
+  - `cor6_bound`: `|G_C| ≤ 8` for `n = 2`, and `|G_C| ≤ 48` for `n ≤ 4`.
+- **Cited, not formalized (M4):** Klein's classification of the holomorphic part (hypothesis `hklein`), and the geometric Theorem 4 bound `|F| ≤ 4n` for cyclic and dihedral `H` (hypothesis `hthm4`).
+- **Proved (M6, first part, no `sorry`):** the necessity half of Section 6, in coefficient form, in `MoebiusSymmetry/AxialStatements.lean`. All seven use the three standard axioms, except `lemma14_3`, which uses only `propext` and `Classical.choice`.
+  - `lemma14_3`: a `±1` character is trivial on squares.
+  - `lemma14_4`: two reflections `v_θ`, `v_{θ+2π/N}` that fix `P` force `c = 0`.
+  - `lemma15_phase`: a common phase of the off-diagonal coefficients gives a reflection that fixes `P`.
+  - `lemma16_swap`: for `c = m = n − 1`, some `z ↦ κ/z` sends `P` to a multiple of `P`. The action is `invAct`.
+  - `thm17_CN`: for type `C_N`, `N ≤ n − 1`, or `N` is even and `N ≤ 2n − 4`.
+  - `thm17_DN`: for type `D_N`, `N ≤ n − 1`, or `N` is even and `N ≤ 2n − 2`.
+  - `thm17_reflections`: for types `C_Nv`, `D_Nd` and `D_Nh`, `N ≤ n`.
+- **Assumed, not proved (M6):**
+  - Lemma 14 (1) and (2), which need the dictionary between `P` and functions on the sphere. Lemma 14 (1), "a reflection has character `1`", enters as the hypotheses `antiSwap ω P = P`.
+  - "`G_C` is exactly `C_N` or `D_N`" enters as hypotheses: no reflection `z ↦ ωz̄` and, for `C_N`, no `z ↦ κ/z` sends `P` to a multiple of `P`.
+- **Not attempted:** M5 (it waits for Carlo's decision), the sufficiency half of Theorem 17, and the necessity cases `C_Nh`, `S_2N` and the parity of `n` for `D_Nh`. The last two need Lemma 14 (2) and the action of `h`.
 
 See `PLAN.md` for the plan and `LOG.md` for the dated log.
 

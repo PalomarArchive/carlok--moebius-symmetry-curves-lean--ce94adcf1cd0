@@ -51,7 +51,7 @@ The step from geometry to algebra ("the map preserves C, so the transformed poly
 
 ## Status
 
-M1, M2 and M3 are proved (2026-12-11); see `LOG.md`. Carlo's approval of the Eisenstein route was relayed on 2026-12-11 together with the push of M1 to `main`. The Eisenstein route for M3 was approved by Carlo on 2026-12-11 and is the one used.
+M1, M2, M3, M4 and the first part of M6 are proved (2026-12-11); see `LOG.md`. Carlo's approval of the Eisenstein route was relayed on 2026-12-11 together with the push of M1 to `main`. The Eisenstein route for M3 was approved by Carlo on 2026-12-11 and is the one used.
 
 ## Order of work after approval
 
