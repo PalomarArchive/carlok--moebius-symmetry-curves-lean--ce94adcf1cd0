@@ -1,6 +1,10 @@
-import RealLocus
-import FamilyDihedral
-import MoebiusSymmetry.Statements
+module
+
+public import RealLocus
+public import FamilyDihedral
+public import MoebiusSymmetry.Statements
+
+@[expose] public section
 
 /-!
 # Frozen statements, milestone M3 (Theorem 8 of the note, `sharp`)

@@ -1,5 +1,9 @@
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Algebra.Group.Nat.Even
+module
+
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Algebra.Group.Nat.Even
+
+@[expose] public section
 
 /-!
 # Frozen statements, milestone M5 (Section 5 of the note, Theorem 10)

@@ -7,7 +7,7 @@ defaultTargets = ["MoebiusSymmetry"]
 [[require]]
 name = "curve_symmetry"
 git = "https://github.com/carlok/curve-symmetry-lean"
-rev = "18d3984fd32e7482b98bc0ac42753e8508d236dd"
+rev = "ad8d3945934cac8630ae5c7a1405dcdb0064ce64"
 
 [[lean_lib]]
 name = "MoebiusSymmetry"

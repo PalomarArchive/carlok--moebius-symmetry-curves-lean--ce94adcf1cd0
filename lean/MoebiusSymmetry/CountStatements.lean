@@ -1,4 +1,8 @@
-import MoebiusSymmetry.SharpStatements
+module
+
+public import MoebiusSymmetry.SharpStatements
+
+@[expose] public section
 
 /-!
 # Frozen statements, milestone M2 (Theorem 4 of the note, `main`)

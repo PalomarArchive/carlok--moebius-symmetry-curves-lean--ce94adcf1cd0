@@ -1,6 +1,10 @@
-import MoebiusSymmetry.TableStatements
-import Mathlib.Data.Finset.Insert
-import Mathlib.Algebra.Ring.Parity
+module
+
+public import MoebiusSymmetry.TableStatements
+public import Mathlib.Data.Finset.Insert
+public import Mathlib.Algebra.Ring.Parity
+
+@[expose] public section
 
 /-!
 # Frozen statements, Theorem 21 (polyhedral groups), the degree arithmetic

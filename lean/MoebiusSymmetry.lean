@@ -1,9 +1,11 @@
-import MoebiusSymmetry.Statements
-import MoebiusSymmetry.SharpStatements
-import MoebiusSymmetry.CountStatements
-import MoebiusSymmetry.SmallStatements
-import MoebiusSymmetry.AxialStatements
-import MoebiusSymmetry.HorizStatements
-import MoebiusSymmetry.TableStatements
-import MoebiusSymmetry.DegreeStatements
-import MoebiusSymmetry.Axioms
+module
+
+public import MoebiusSymmetry.Statements
+public import MoebiusSymmetry.SharpStatements
+public import MoebiusSymmetry.CountStatements
+public import MoebiusSymmetry.SmallStatements
+public import MoebiusSymmetry.AxialStatements
+public import MoebiusSymmetry.HorizStatements
+public import MoebiusSymmetry.TableStatements
+public import MoebiusSymmetry.DegreeStatements
+public import MoebiusSymmetry.Axioms

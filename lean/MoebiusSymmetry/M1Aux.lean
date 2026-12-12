@@ -1,5 +1,9 @@
-import RotationSupport
-import Irreducibility
+module
+
+public import RotationSupport
+public import Irreducibility
+
+@[expose] public section
 
 /-!
 # Auxiliary lemmas for milestone M1

@@ -1,6 +1,10 @@
-import RotationSupport
-import GeometricRotation
-import MoebiusSymmetry.M1Aux
+module
+
+public import RotationSupport
+public import GeometricRotation
+public import MoebiusSymmetry.M1Aux
+
+@[expose] public section
 
 /-!
 # Frozen statements, milestone M1 (Lemmas 1 to 3 of the note)

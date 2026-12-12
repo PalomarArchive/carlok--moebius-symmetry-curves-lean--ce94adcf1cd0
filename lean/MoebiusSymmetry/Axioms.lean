@@ -1,11 +1,15 @@
-import MoebiusSymmetry.Statements
-import MoebiusSymmetry.SharpStatements
-import MoebiusSymmetry.CountStatements
-import MoebiusSymmetry.SmallStatements
-import MoebiusSymmetry.AxialStatements
-import MoebiusSymmetry.HorizStatements
-import MoebiusSymmetry.TableStatements
-import MoebiusSymmetry.DegreeStatements
+module
+
+public import MoebiusSymmetry.Statements
+public import MoebiusSymmetry.SharpStatements
+public import MoebiusSymmetry.CountStatements
+public import MoebiusSymmetry.SmallStatements
+public import MoebiusSymmetry.AxialStatements
+public import MoebiusSymmetry.HorizStatements
+public import MoebiusSymmetry.TableStatements
+public import MoebiusSymmetry.DegreeStatements
+
+@[expose] public section
 
 /-! Prints the axioms of the M1 to M6 results and of the Theorem 21 arithmetic at build time. -/
 

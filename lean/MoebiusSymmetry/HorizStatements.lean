@@ -1,4 +1,8 @@
-import MoebiusSymmetry.AxialStatements
+module
+
+public import MoebiusSymmetry.AxialStatements
+
+@[expose] public section
 
 /-!
 # Frozen statements, milestone M6, second part (Theorem 17 for `C_Nh`, `S_2N`,

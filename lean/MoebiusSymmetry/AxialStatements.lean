@@ -1,4 +1,8 @@
-import MoebiusSymmetry.Statements
+module
+
+public import MoebiusSymmetry.Statements
+
+@[expose] public section
 
 /-!
 # Frozen statements, milestone M6, first part (Section 6 of the note, necessity)
