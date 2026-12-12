@@ -138,3 +138,11 @@
   - Apart from that prefix: `Sharp.full._proof_2` and `_proof_3` are now `_proof_8` and `_proof_9`, and `PolyType.oddOrder.match_1.splitter._sparseCasesOn_3` is new.
   - The values of `sphereConjPerm`, `Sharp.full` and `instDecidableEqPolyType` differ only inside proof arguments (helper names, eta-expansion).
 - lean-proof-guard: env-audit, self-test and headline axioms pass; numbers in `README.md`.
+
+## 2026-12-12: session 9 (main statement for Palomar; no proof of the bound)
+
+- Branch `lean-palomar` from `lean-modules`. Scope decided by Carlo, relayed by the coordinating session: one main result, the sharp `4n` bound (Theorems 4 and 8).
+- Froze `sharp_four_n_bound` (`MainTheorem.lean`, with `sorry`) and its definitions (`MainDefs.lean`, Mathlib only) in commit bf2c8e4.
+- Proved the sanity checks in `MainChecks.lean` before freezing: composition, agreement with the M1 and M6 actions, behaviour at `∞`, and the whole sharpness half. No `sorry`, standard axioms only.
+- The aggregate imports `MainChecks.lean`, not `MainTheorem.lean`. `MainTheorem.lean` has to be added once the bound is proved.
+- Details, differences from the paper and the proof estimate: `PALOMAR_DRAFT.md` §4. Metadata codes checked: §6.

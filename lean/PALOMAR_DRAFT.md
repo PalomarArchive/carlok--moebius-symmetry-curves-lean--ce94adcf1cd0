@@ -89,40 +89,87 @@ repository. Proposal: define them in `Challenge.lean` verbatim and list them in
 `lake comparator` dry run must confirm that the comparator accepts definitions that come
 through an import chain. **Not tested yet.**
 
-## 4. Draft `comparator.json`
+## 4. The compared statement (2026-12-12; replaces the earlier list of 34 theorems)
+
+One theorem is compared: `MoebiusSymmetry.Main.sharp_four_n_bound`, in `MoebiusSymmetry/MainTheorem.lean`,
+with its definitions in `MoebiusSymmetry/MainDefs.lean` (Mathlib only). Both were frozen in commit
+`bf2c8e4`. The bound is not proved yet (`sorry`), so the aggregate does not import `MainTheorem.lean`,
+and the guard does not see it. M4, M5 and M6 stay in the library and the README, outside the entry.
+
+**How it differs from the paper**
+
+- Theorems 4 and 8 are one statement, a conjunction: the bound with parts (1) and (2), and sharpness.
+- `G_C` is defined by polynomials, not by point sets. `f` is a symmetry when it is the map of some
+  matrix `g` and the pulled-back equation is a nonzero multiple of `P`. The paper says "the action of
+  the map on `P¹ × P¹` preserves `C`". For irreducible `C` the two agree by the Nullstellensatz; that
+  equivalence is not formalized.
+- The curve is given by its affine equation: irreducible, of degree `n` in `X` and in `Y`. That an
+  irreducible curve of bidegree `(n, n)` contains no fibre, and so has such an equation, is the
+  paper's remark and is not formalized.
+- The bound does not assume infinitely many real points (the paper's remark after Corollary 6 says
+  they are not needed). The sharpness half provides them.
+- `N ≤ 2n - 2` is written `N + 2 ≤ 2n`. The intermediate `4N ≤ 4n` and `2N ≤ 4n - 4` are left to
+  arithmetic.
+- "Dihedral" allows `DihedralGroup k` for every `k`. This only weakens a hypothesis: `k = 1` is cyclic
+  of order 2 and `k = 0` is infinite. Sharpness gives `DihedralGroup n` exactly.
+- The paper's `P_n` appears only in the proof of the sharpness half, not in the statement.
+
+**Checks already proved** (`MoebiusSymmetry/MainChecks.lean`, no `sorry`, standard axioms)
+
+- The maps have the expected formulas, also at poles and at `∞`.
+- The action composes correctly in the four holomorphic/anti-holomorphic cases, so the symmetries of
+  `P` form a group.
+- On the normal forms the action is `rotate`, `antiSwap`, `invAct` and `hAct` of M1 and M6 (for
+  `rotate` and `hAct` when the parameter has modulus 1, as in their uses).
+- A symmetry preserves the real points on the whole sphere, where `∞` is on the curve exactly when the
+  coefficient of `XⁿYⁿ` is zero. The converse is not proved.
+- `sharpness`: `sharpPoly` with `sharpGroup` proves the sharpness half exactly as frozen. So the
+  hypotheses of the bound are satisfiable for every `n ≥ 2`.
+
+**Proof still to do: the bound.** Estimate: 600 to 900 lines. Nothing has to be assumed; Klein's
+classification is not used, because "cyclic or dihedral" is a hypothesis.
+
+| Step | Estimate |
+|---|---|
+| `IsRealCurve` is preserved by `pullback` (irreducibility and exact degrees; the hardest step) | 200–300 lines |
+| A Möbius map of finite order `N ≥ 2` is conjugate to `z ↦ ζz`, `ζ` a primitive `N`-th root | 100–150 |
+| Two matrices of the same map differ by a scalar, and `pullback` then changes by a nonzero factor | 50 |
+| `⟨h⟩` is normal in `F` when `N ≥ 3`, hence the four normal forms | 100–150 |
+| Largest element order of a cyclic or dihedral group; `theorem4_short` and `theorem4_long` (M2) applied | 150–250 |
+
+**Alternative considered: point sets.** `G_C` could be the maps preserving the real points on the sphere.
+That needs no polynomial action in the statement, so there is less to audit. It is equivalent only when
+there are infinitely many real points, which would then have to be a hypothesis of the bound. The missing
+direction can build on `dvd_of_realLocus_subset` of curve-symmetry-lean, at an estimated extra 100 lines.
+
+### Draft `comparator.json`
 
 ```json
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": [
-    "MoebiusSymmetry.support_symm_of_dagger", "MoebiusSymmetry.lemma1_supp",
-    "MoebiusSymmetry.lemma2_long", "MoebiusSymmetry.lemma3_norefl",
-    "MoebiusSymmetry.theorem4_short", "MoebiusSymmetry.theorem4_long",
-    "MoebiusSymmetry.cor6_no_odd_rotation", "MoebiusSymmetry.cor6_odd_order_holomorphic",
-    "MoebiusSymmetry.cor6_no_polyhedral", "MoebiusSymmetry.cor6_bound",
-    "MoebiusSymmetry.sharp_standing", "MoebiusSymmetry.sharp_dagger",
-    "MoebiusSymmetry.sharp_realLocus_infinite", "MoebiusSymmetry.sharp_rotate",
-    "MoebiusSymmetry.sharp_antiSwap", "MoebiusSymmetry.sharp_group_card",
-    "MoebiusSymmetry.sharp_group_preserves", "MoebiusSymmetry.sharp_group_holomorphic",
-    "MoebiusSymmetry.thm10_table",
-    "MoebiusSymmetry.lemma14_3", "MoebiusSymmetry.lemma14_4",
-    "MoebiusSymmetry.lemma15_phase", "MoebiusSymmetry.lemma16_swap",
-    "MoebiusSymmetry.thm17_CN", "MoebiusSymmetry.thm17_DN", "MoebiusSymmetry.thm17_reflections",
-    "MoebiusSymmetry.thm17_CNh", "MoebiusSymmetry.thm17_S2N", "MoebiusSymmetry.thm17_DNh_parity",
-    "MoebiusSymmetry.thm20_S4", "MoebiusSymmetry.thm20_D2h",
-    "MoebiusSymmetry.thm21_deg34", "MoebiusSymmetry.thm21_I_list", "MoebiusSymmetry.thm21_Ih_list"
+  "theorem_names": ["MoebiusSymmetry.Main.sharp_four_n_bound"],
+  "definition_names": [
+    "MoebiusSymmetry.Main.mobius", "MoebiusSymmetry.Main.conj", "MoebiusSymmetry.Main.antiMobius",
+    "MoebiusSymmetry.Main.substitute", "MoebiusSymmetry.Main.pullback",
+    "MoebiusSymmetry.Main.antiPullback", "MoebiusSymmetry.Main.dagger",
+    "MoebiusSymmetry.Main.IsRealCurve", "MoebiusSymmetry.Main.realPoints",
+    "MoebiusSymmetry.Main.IsSymmetry", "MoebiusSymmetry.Main.holomorphicPart"
   ],
-  "definition_names": ["(every project definition listed in §3)"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }
 ```
 
-That is 34 theorems. The axiom audit of every one, on its branch, is in `LOG.md`. `lemma14_3`
-uses only `propext` and `Classical.choice`.
+To test in the dry run: whether `definition_names` may name definitions and a structure like these, whether
+the challenge must mirror the split into two files (lean-proof-guard README, trap 3), and `nanoda` on this
+package. On curve-symmetry-lean's CI `nanoda` crashed under `--paranoid` with a stack overflow (exit 134)
+at about 15 GB of RAM plus swap, as reported by the coordinating session.
 
-## 5. Hypotheses that must be disclosed
+## 5. Hypotheses of the library theorems
+
+The compared theorem of §4 has no cited input as a hypothesis. This table concerns the other theorems
+of the library, which are described in the README and are not part of the entry.
 
 Every one of these is a theorem argument, not an `axiom` or a `variable`. They are listed by
 what they stand for. The reviewer and `formalization.yaml` must state them.
@@ -152,38 +199,30 @@ Not in the challenge at all:
 - the polyhedral-group invariant theory behind Theorem 21's necessity. Only its arithmetic is
   compared.
 
-## 6. Draft `formalization.yaml` (v0.4, abridged)
+## 6. Metadata for `formalization.yaml` (v0.4)
 
-```yaml
-version: "v0.4"
-project:
-  name: "Möbius symmetries of real curves on the sphere: bounds, sharpness and the axial classification (necessity), in Lean 4"
-  description: >-
-    Lean 4 formalization of parts of the note paper/moebius_symmetry_bound.tex
-    (AI-assisted, not refereed). Proved in coefficient form, with the
-    geometry-to-algebra step and the cited classical inputs as explicit
-    theorem hypotheses (listed in README): Lemmas 1-3, Theorem 4, Corollary 6,
-    Theorem 8, Theorem 10 from its inputs, Lemmas 14(3)(4), 15, 16, the
-    necessity half of Theorem 17 and parts of Theorems 20 and 21.
-  authors: ["Carlo Perassi"]
-  license: "MIT"            # this repository's LICENSE; the paper has LICENSE-paper
-  responsible_maintainers: ["Carlo Perassi"]
-classification:
-  arxiv: ["math.AG", "math.CV", "cs.LO"]
-  msc2020: ["14H37", "14H50", "30F10", "68V20"]   # to be confirmed by Carlo
-sources:
-  - title: "paper/moebius_symmetry_bound.tex (this repository)"
-    type: original-proof
-    relationship: formalizes
-    note: "AI-assisted (Claude); not refereed."
-related_formalizations:
-  - "https://github.com/carlok/curve-symmetry-lean (dependency, pinned ad8d394)"
-```
+Checked on 2026-12-12 against the v0.4 schema, the official MSC2020 list (`msc2020.org/MSC_2020.csv`) and
+the arXiv category list.
 
-## 7. Decisions needed from Carlo before conversion
+| Field | Value |
+|---|---|
+| `classification.arxiv` | `["math.AG", "math.GR", "cs.LO"]`, primary first |
+| `classification.msc2020` | `["14H37", "14P05", "51B10", "68V20"]`, primary first |
+| 14H37 | Automorphisms of curves |
+| 14P05 | Real algebraic sets |
+| 51B10 | Möbius geometries |
+| 68V20 | Formalization of mathematics in connection with theorem provers |
+| `project.license` | `MIT`; the dependency curve-symmetry-lean is Apache-2.0 (say so in `project.description`) |
+| `project.authors`, `responsible_maintainers` | `["Carlo Perassi"]` only |
+| AI use | `automation.methods` (`method: agent`, `framework: "Claude Code"`, models) |
 
-1. Option A, B or C for curve-symmetry-lean (§2).
-2. Whether M3 goes into the first submission, since it brings the 48-file closure.
-3. Whether to merge `lean-m4-m6`, `lean-m6b` and `lean-m5` into `main` first. The conflicts are
-   additive, in `Axioms.lean`, `MoebiusSymmetry.lean`, `README.md`, `PLAN.md` and `LOG.md`.
-4. The MSC and arXiv classification, and the license line.
+The schema has no field for a primary category, so the order of the lists carries it. It requires
+`project`, `sources`, `automation` and `review`; the `review` block still has to be written. The source
+entry must say that the note is AI-assisted and not refereed.
+
+## 7. Decisions
+
+Decided by Carlo: option A (2026-12-11, done), and one main result, the sharp `4n` bound, with M3 included
+because it is the sharpness half (2026-12-12).
+
+Open: review of the frozen statement of §4, before its proof starts.
