@@ -114,6 +114,17 @@ There is no `bwrap` in the container, so `kernel-check` ran with `--no-sandbox`;
 | headline axioms | 14 theorems, 0 failures |
 | kernel-check (`--no-sandbox`) | `lake check` on `MoebiusSymmetry` accepted by Lean's kernel, standard axioms; 53 min 35 s; container peak 5.5 GB; Mathlib oleans reused locally, not rebuilt |
 
+Second local run, 2026-12-11 to 12, on `lean-integrate` at 76fccdb (all results from M1 to M6 and the Theorem 21 arithmetic):
+
+| Check | Result |
+|---|---|
+| env-audit | 559 declarations in 11 modules, 0 violations; closure 52,569 constants, the same three axioms |
+| self-test | 13 of 13 planted violations found |
+| headline axioms | 34 theorems, 0 failures |
+| kernel-check (`--no-sandbox`) | accepted by Lean's kernel, standard axioms; container peak 7.2 GB; 12 h 40 min of wall time, of which 24 min user and 170 min system CPU |
+
+The long wall time is not explained. The Podman VM (16 GB, no swap) was shared with other containers and shows heavy page-cache refaulting, which suggests memory or I/O pressure rather than proof work.
+
 ```bash
 uvx --from git+https://github.com/carlok/lean-proof-guard@d2fff48b4596966544f686c52b9e8d2371d91133 lean-proof-guard env-audit --config ../lean-proof-guard.toml --json env-audit.json
 ```
