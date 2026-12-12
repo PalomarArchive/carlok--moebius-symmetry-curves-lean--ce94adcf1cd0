@@ -175,7 +175,10 @@ Fourth local run, 2026-12-12, on `lean-palomar`, with the main theorem proved:
 | env-audit | 810 declarations in 17 modules, 0 violations; closure 53,285 constants, the same three axioms |
 | self-test | 13 of 13 planted violations found |
 | headline axioms | 35 theorems, 0 failures |
-| kernel-check (`--no-sandbox`) | not finished yet |
+| kernel-check (`--no-sandbox`), on f6a3f00 | Lean's default kernel accepts the library; the same three axioms; 47 min 34 s |
+| comparator (`--no-sandbox`), on da86a5a | `Solution` matches `Challenge`; accepted by con-ron, nanoda and Lean's default kernel; 3 min 19 s |
+
+The kernel-check predates the Palomar files; the library's Lean files are the same in both commits. In the comparator run nanoda took about 16 s and 386 MiB at its peak, and con-ron about 14 s and 725 MiB. The largest process was the exporter, at about 3.8 GiB. Both runs were outside a sandbox, because the local container has no `bwrap`.
 
 ```bash
 uvx --from git+https://github.com/carlok/lean-proof-guard@d2fff48b4596966544f686c52b9e8d2371d91133 lean-proof-guard env-audit --config ../lean-proof-guard.toml --json env-audit.json
