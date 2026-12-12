@@ -9,4 +9,8 @@ public import MoebiusSymmetry.HorizStatements
 public import MoebiusSymmetry.TableStatements
 public import MoebiusSymmetry.DegreeStatements
 public import MoebiusSymmetry.MainChecks
+public import MoebiusSymmetry.MainTransport
+public import MoebiusSymmetry.MainNormal
+public import MoebiusSymmetry.MainBound
+public import MoebiusSymmetry.MainTheorem
 public import MoebiusSymmetry.Axioms

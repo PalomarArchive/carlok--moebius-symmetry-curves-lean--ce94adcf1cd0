@@ -8,11 +8,14 @@ public import MoebiusSymmetry.AxialStatements
 public import MoebiusSymmetry.HorizStatements
 public import MoebiusSymmetry.TableStatements
 public import MoebiusSymmetry.DegreeStatements
+public import MoebiusSymmetry.MainTheorem
 
 @[expose] public section
 
-/-! Prints the axioms of the M1 to M6 results and of the Theorem 21 arithmetic at build time. -/
+/-! Prints the axioms of the main theorem, of the M1 to M6 results and of the Theorem 21 arithmetic at
+build time. -/
 
+#print axioms MoebiusSymmetry.Main.sharp_four_n_bound
 #print axioms MoebiusSymmetry.support_symm_of_dagger
 #print axioms MoebiusSymmetry.lemma1_supp
 #print axioms MoebiusSymmetry.lemma2_long
