@@ -118,7 +118,7 @@ There is no `bwrap` in the container, so `kernel-check` ran with `--no-sandbox`;
 | headline axioms | 14 theorems, 0 failures |
 | kernel-check (`--no-sandbox`) | `lake check` on `MoebiusSymmetry` accepted by Lean's kernel, standard axioms; 53 min 35 s; container peak 5.5 GB; Mathlib oleans reused locally, not rebuilt |
 
-Second local run, 2026-12-11 to 12, on `lean-integrate` at 76fccdb (all results from M1 to M6 and the Theorem 21 arithmetic):
+Second local run, 2026-12-11 to 12, on `lean-integrate` at 4b304d2 (all results from M1 to M6 and the Theorem 21 arithmetic):
 
 | Check | Result |
 |---|---|

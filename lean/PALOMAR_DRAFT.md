@@ -89,7 +89,7 @@ confirm how the comparator treats them (§4).
 
 One theorem is compared: `MoebiusSymmetry.Main.sharp_four_n_bound`, in `MoebiusSymmetry/MainTheorem.lean`,
 with its definitions in `MoebiusSymmetry/MainDefs.lean` (Mathlib only). Both were frozen in commit
-`bf2c8e4`, before the proof. The theorem is proved since 2026-12-12 (commit `499e098`), with no `sorry`
+`8329af0`, before the proof. The theorem is proved since 2026-12-12 (commit `55e1549`), with no `sorry`
 and the three standard axioms; the definitions and the statement are unchanged since the freeze. M4, M5 and M6 stay in the library and the README, outside the entry.
 
 **How it differs from the paper**

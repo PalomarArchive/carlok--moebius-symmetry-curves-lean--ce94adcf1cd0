@@ -8,7 +8,7 @@ public import MoebiusSymmetry.AxialStatements
 # Frozen statements, milestone M6, second part (Theorem 17 for `C_Nh`, `S_2N`,
 `D_Nh`; Theorem 20 for `S_4`, `D_2h`; necessity)
 
-Frozen on 2026-12-11 (commit c6efe5b), before any proof. The statements and the
+Frozen on 2026-12-11 (commit 69a7e67), before any proof. The statements and the
 definition `hAct` are unchanged since; only proof bodies and the helpers in
 namespace `MoebiusSymmetry.Horiz` were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
 frozen statement that turns out false is dropped and reported, never silently

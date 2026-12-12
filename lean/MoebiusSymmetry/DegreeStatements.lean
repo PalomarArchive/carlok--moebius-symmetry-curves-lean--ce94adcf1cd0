@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Ring.Parity
 /-!
 # Frozen statements, Theorem 21 (polyhedral groups), the degree arithmetic
 
-Frozen on 2026-12-11 (commit 746f59e), before any proof. The statements are
+Frozen on 2026-12-11 (commit eb01cf4), before any proof. The statements are
 unchanged since; only proof bodies and the helper `MoebiusSymmetry.Degree.inS_iff`
 were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
 frozen statement that turns out false is dropped and reported, never silently

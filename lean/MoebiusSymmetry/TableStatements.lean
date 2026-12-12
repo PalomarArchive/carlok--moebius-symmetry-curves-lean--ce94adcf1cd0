@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Group.Nat.Even
 /-!
 # Frozen statements, milestone M5 (Section 5 of the note, Theorem 10)
 
-Frozen on 2026-12-11 (commit f3c1ea4), before any proof. The statement and the
+Frozen on 2026-12-11 (commit 410ba1f), before any proof. The statement and the
 definitions are unchanged since; only the proof body and the helpers in namespace
 `MoebiusSymmetry.Table` were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
 frozen statement that turns out false is dropped and reported, never silently

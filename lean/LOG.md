@@ -61,12 +61,12 @@
 ## 2026-12-11: session 5 (M4, Corollary 6; M6, first part)
 
 - Carlo's words, relayed by the coordinating session: "Continue with M4 and so on". The coordinating session read this as M4, then M6 (the necessity half of Section 6), not M5. Work is on local branch `lean-m4-m6`, cut from `main` at 9a29138.
-- M4: statements frozen in `MoebiusSymmetry/SmallStatements.lean` (commit f890582), then proved (commit a2e9e27).
-  - Statements are identical to f890582 (checked by script). Helpers are in namespace `MoebiusSymmetry.Small`.
+- M4: statements frozen in `MoebiusSymmetry/SmallStatements.lean` (commit 9e63595), then proved (commit 9ffeb79).
+  - Statements are identical to 9e63595 (checked by script). Helpers are in namespace `MoebiusSymmetry.Small`.
   - The 3-cycle and 5-cycle are written as products of swaps.
   - Klein's classification (`hklein`) and the geometric Theorem 4 bound (`hthm4`) are cited hypotheses.
-- M6, first part: statements frozen in `MoebiusSymmetry/AxialStatements.lean` (commit 481b62d), then proved (commit b70cb7c).
-  - Statements and `invAct` are identical to 481b62d (checked by script). Helpers are in namespace `MoebiusSymmetry.Axial`.
+- M6, first part: statements frozen in `MoebiusSymmetry/AxialStatements.lean` (commit eed2c55), then proved (commit 0ac3dc7).
+  - Statements and `invAct` are identical to eed2c55 (checked by script). Helpers are in namespace `MoebiusSymmetry.Axial`.
   - Proof routes follow the note:
     - Lemma 14 (4) compares the `(j,i)` coefficients of the two reflections, which gives `ζ^{i-j} = 1`.
     - Lemma 16 uses `long_core` to show that the support is `{(m,0), (n,1), (0,m), (1,n)}`.
@@ -86,8 +86,8 @@
 
 - Carlo's words, relayed by the coordinating session: "look around out of mathlib first then go if not", then "Finish M5 first". Work is on local branch `lean-m5`, cut from `main` at 9a29138.
 - Bertini outside Mathlib: marcellop71/AbelianPetri has the same Lean and Mathlib pins as this project, but its Bertini is a smoothness statement for base-point-free systems on schemes over `Spec ℂ`. The bridge to `MvPolynomial (Fin 2) ℂ` and the extra dependencies (Stacks, MMP, Mordell, CA) are not affordable, so Bertini is a cited hypothesis. I found no polyhedral invariant theory in Lean.
-- Froze `thm10_table` and its inputs (`PolyType`, `InS`, `tableE`, `TableHyp`, `maxOrder`) in `MoebiusSymmetry/TableStatements.lean` (commit f3c1ea4).
-- Proved `thm10_table` (commit 4afcda3). Statement and definitions are identical to f3c1ea4 (checked by script). Helpers are in namespace `MoebiusSymmetry.Table`. The proof is the note's case analysis: `S ∩ [0, 30) = {0} ∪ E`, and the bound `4n` beats every allowed polyhedral order outside `E ∪ {2, 3, 4, 8}`.
+- Froze `thm10_table` and its inputs (`PolyType`, `InS`, `tableE`, `TableHyp`, `maxOrder`) in `MoebiusSymmetry/TableStatements.lean` (commit 410ba1f).
+- Proved `thm10_table` (commit 8d5379a). Statement and definitions are identical to 410ba1f (checked by script). Helpers are in namespace `MoebiusSymmetry.Table`. The proof is the note's case analysis: `S ∩ [0, 30) = {0} ∪ E`, and the bound `4n` beats every allowed polyhedral order outside `E ∪ {2, 3, 4, 8}`.
 - Lemma 11 and Lemma 12 are hypotheses (fields of `TableHyp`). The three explicit curves were not attempted, because their irreducibility needs Gröbner computations.
 - The module imports only `Mathlib.Order.Lattice.Nat` and `Mathlib.Algebra.Group.Nat.Even`. A first build with `import Mathlib` was killed (exit 137).
 - Build: `lake build` passes from a clean `.lake/build` (3670 jobs), with no warnings and no `sorry`. `#print axioms MoebiusSymmetry.thm10_table` shows `[propext, Classical.choice, Quot.sound]`.
@@ -95,9 +95,9 @@
 
 ## 2026-12-11: session 7 (M6, second part)
 
-- Branch `lean-m6b`, cut from `lean-m4-m6` at 3265902. It builds on `AxialStatements.lean`.
-- Froze `hAct`, `thm17_CNh`, `thm17_S2N`, `thm17_DNh_parity`, `thm20_S4` and `thm20_D2h` (commit c6efe5b), then proved them (commit 44ab45a).
-- Statements and `hAct` are identical to c6efe5b. Helpers are in namespace `MoebiusSymmetry.Horiz`.
+- Branch `lean-m6b`, cut from `lean-m4-m6` at 69af8ba. It builds on `AxialStatements.lean`.
+- Froze `hAct`, `thm17_CNh`, `thm17_S2N`, `thm17_DNh_parity`, `thm20_S4` and `thm20_D2h` (commit 69a7e67), then proved them (commit 596b3de).
+- Statements and `hAct` are identical to 69a7e67. Helpers are in namespace `MoebiusSymmetry.Horiz`.
 - A clean build passes (3672 jobs) with no warnings and no `sorry`. All 30 `#print axioms` lines show only standard axioms.
 - Proof routes follow the note:
   - A rotation of order `N` has band `c = 0` or `c = N/2`.
@@ -108,9 +108,9 @@
 ## 2026-12-11: session 7 (Theorem 21 arithmetic; Palomar investigation)
 
 - Carlo's words, relayed by the coordinating session: "go as far as possible in the M series ... at the end of the sequence be ready to tune the repo into a Palomar ready repo". The M6 second part is on branch `lean-m6b`; its LOG entry is there.
-- Theorem 21: froze `thm21_deg34`, `thm21_I_list` and `thm21_Ih_list` (commit 746f59e) and proved them (commit 23db2b4). Statements are identical to the frozen commit. A clean build passes (3671 jobs) with no warnings and only standard axioms.
+- Theorem 21: froze `thm21_deg34`, `thm21_I_list` and `thm21_Ih_list` (commit eb01cf4) and proved them (commit a77b77a). Statements are identical to the frozen commit. A clean build passes (3671 jobs) with no warnings and only standard axioms.
 - Sufficiency halves: not attempted (see README).
-- Palomar, investigation only (commit eef9c6f, `PALOMAR_DRAFT.md`):
+- Palomar, investigation only (commit 4661bcf, `PALOMAR_DRAFT.md`):
   - A `module` file can import Mathlib at `56a0058`.
   - It cannot import curve-symmetry-lean or our own non-module files: Lean reports `cannot import non-module ... from module`.
   - The toolchain v4.35.0 bundles `lake comparator`, `nanoda_bin` and `con-ron`.
@@ -122,17 +122,17 @@
 - Carlo chose option A for Palomar ("A: convert upstream"); curve-symmetry-lean is converted to modules by a separate session, and the new pin will come from there. This repository is not yet converted.
 - Branch `lean-integrate` from `main` 9a29138 merges `lean-m6b` (which contains `lean-m4-m6`), `lean-guard` and `lean-m5`. The conflicts were additive: both sides were kept in `MoebiusSymmetry.lean`, `Axioms.lean`, `README.md` and `LOG.md`, and the status line of `PLAN.md` was rewritten to cover both.
 - Imports (PALOMAR_DRAFT §1): `SmallStatements` (M4) and `AxialStatements` (M6) now import `MoebiusSymmetry.Statements` (M1) instead of `CountStatements` and `SmallStatements`. `SmallStatements` imports `Mathlib.GroupTheory.SpecificGroups.Dihedral` directly, which it had reached through M3. M2 still imports M3: `CountStatements` uses M3's `sphereConjPerm` in its definitions, and moving it would move a frozen definition.
-- All 56 declarations of the eight freeze commits (M1 5ae5593, M3 32597fa, M2 6f88b3b, M4 f890582, M6 481b62d and c6efe5b, M5 f3c1ea4, Theorem 21 746f59e) are byte-identical, up to `:=`, in the integrated tree.
+- All 56 declarations of the eight freeze commits (M1 5ae5593, M3 32597fa, M2 6f88b3b, M4 9e63595, M6 eed2c55 and 69a7e67, M5 410ba1f, Theorem 21 eb01cf4) are byte-identical, up to `:=`, in the integrated tree.
 - Clean build of the integrated tree: 3674 jobs, no `sorry`, 34 `#print axioms` lines with standard axioms only (`lemma14_3` uses two of the three). The only warnings in this repository's files are 6 hints from Lean to add `module` next to direct Mathlib imports. Earlier entries say "no warnings" because the check script filtered these hints out.
-- lean-proof-guard on 76fccdb: all four local checks pass; the numbers are in `README.md`. `kernel-check` took 12 h 40 min of wall time, against 54 min on `main`; the cause is not established.
+- lean-proof-guard on 4b304d2: all four local checks pass; the numbers are in `README.md`. `kernel-check` took 12 h 40 min of wall time, against 54 min on `main`; the cause is not established.
 
 ## 2026-12-12: session 8 (conversion to Lean modules)
 
-- Branch `lean-modules` from `lean-integrate` e2ef6e1. Re-pinned curve_symmetry from `18d3984` to `ad8d3945934cac8630ae5c7a1405dcdb0064ce64`; only its two revision fields changed in `lake-manifest.json`. Toolchain and Mathlib are unchanged.
-- Every Lean file got `module` and `public import`, and every file except the aggregate `MoebiusSymmetry.lean` got `@[expose] public section`. The rest of each file is byte-identical to e2ef6e1. There were no `private` declarations to change.
+- Branch `lean-modules` from `lean-integrate` 99e10ca. Re-pinned curve_symmetry from `18d3984` to `ad8d3945934cac8630ae5c7a1405dcdb0064ce64`; only its two revision fields changed in `lake-manifest.json`. Toolchain and Mathlib are unchanged.
+- Every Lean file got `module` and `public import`, and every file except the aggregate `MoebiusSymmetry.lean` got `@[expose] public section`. The rest of each file is byte-identical to 99e10ca. There were no `private` declarations to change.
 - Clean Podman build, unfiltered log: 3674 jobs, no errors, warnings or hints.
 - The 56 frozen declarations are byte-identical up to `:=`.
-- Constants compared with e2ef6e1 (559 before, 560 now):
+- Constants compared with 99e10ca (559 before, 560 now):
   - Every name written in the source is kept, with the same kind and the same type.
   - 273 compiler-generated helpers (`_proof_…`, `_simp_…` and similar) now carry a `_private.<module>.0.` prefix.
   - Apart from that prefix: `Sharp.full._proof_2` and `_proof_3` are now `_proof_8` and `_proof_9`, and `PolyType.oddOrder.match_1.splitter._sparseCasesOn_3` is new.
@@ -142,15 +142,16 @@
 ## 2026-12-12: session 9 (main statement for Palomar; no proof of the bound)
 
 - Branch `lean-palomar` from `lean-modules`. Scope decided by Carlo, relayed by the coordinating session: one main result, the sharp `4n` bound (Theorems 4 and 8).
-- Froze `sharp_four_n_bound` (`MainTheorem.lean`, with `sorry`) and its definitions (`MainDefs.lean`, Mathlib only) in commit bf2c8e4.
+- Froze `sharp_four_n_bound` (`MainTheorem.lean`, with `sorry`) and its definitions (`MainDefs.lean`, Mathlib only) in commit 8329af0.
 - Proved the sanity checks in `MainChecks.lean` before freezing: composition, agreement with the M1 and M6 actions, behaviour at `∞`, and the whole sharpness half. No `sorry`, standard axioms only.
 - The aggregate imports `MainChecks.lean`, not `MainTheorem.lean`. `MainTheorem.lean` has to be added once the bound is proved.
 - Details, differences from the paper and the proof estimate: `PALOMAR_DRAFT.md` §4. Metadata codes checked: §6.
 
 ## 2026-12-12: session 10 (proof of the main theorem)
 
-- The coordinating session reviewed the frozen statement and asked for the proof. `sharp_four_n_bound` is proved, with no new hypothesis, no `sorry` and the three standard axioms. `MainDefs.lean` and the statement are byte-identical to bf2c8e4.
+- The coordinating session reviewed the frozen statement and asked for the proof. `sharp_four_n_bound` is proved, with no new hypothesis, no `sorry` and the three standard axioms. `MainDefs.lean` and the statement are byte-identical to 8329af0.
 - New files: `MainTransport.lean` (the pullback preserves the hypotheses on the curve), `MainNormal.lean` (diagonalization, proportional matrices, normal forms), `MainBound.lean` (index, normality, the two parts of the bound). 804 lines in all; the estimate was 600 to 900. `theorem4_short` and `theorem4_long` are used as they are.
 - `MainTheorem.lean` is in the aggregate, and `sharp_four_n_bound` is the first headline theorem.
 - Clean build, env-audit, self-test and headline axioms pass; numbers in `README.md`. The kernel-check queued for `lean-modules` was cancelled before it started; it runs on this branch instead.
 - The equivalence of the polynomial definition of "preserves the curve" with the point-set one (Nullstellensatz) is not formalized.
+- The co-author lines were removed from the messages of the unpushed commits (approved by Carlo, relayed by the coordinating session). Only messages changed, so the files in each commit are the same, but commit ids after 9a29138 are new. The ids quoted in these documents and in the file headers are those of `lean-palomar`. The other local branches keep the old ids.

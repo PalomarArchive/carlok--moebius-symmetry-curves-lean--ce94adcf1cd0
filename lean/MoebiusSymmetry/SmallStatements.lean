@@ -9,7 +9,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 /-!
 # Frozen statements, milestone M4 (Corollary 6 of the note, `small`)
 
-Frozen on 2026-12-11 (commit f890582), before any proof. The statements are
+Frozen on 2026-12-11 (commit 9e63595), before any proof. The statements are
 unchanged since; only proof bodies and the helpers in namespace
 `MoebiusSymmetry.Small` were added, the same day. Rule 5 of `ONBOARDING_PROMPT.md`: a
 frozen statement that turns out false is dropped and reported, never silently
