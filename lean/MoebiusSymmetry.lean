@@ -8,4 +8,5 @@ public import MoebiusSymmetry.AxialStatements
 public import MoebiusSymmetry.HorizStatements
 public import MoebiusSymmetry.TableStatements
 public import MoebiusSymmetry.DegreeStatements
+public import MoebiusSymmetry.MainChecks
 public import MoebiusSymmetry.Axioms
