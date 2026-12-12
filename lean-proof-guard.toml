@@ -1,5 +1,5 @@
 # lean-proof-guard configuration (https://github.com/carlok/lean-proof-guard, Apache-2.0).
-# Called from .github/workflows/lean-proof-guard.yml at commit d2fff48. Unknown keys are an error.
+# Called from .github/workflows/lean-proof-guard.yml at commit af38394 (0.2.1). Unknown keys are an error.
 
 [project]
 # The Lake package is lean/, not the repository root. The guard runs every command from it, so
@@ -22,5 +22,7 @@ external_kernels = ["nanoda", "con-ron"]
 
 [kernel_check]
 # Mathlib project: by default this runs on pushes to main and manual runs, with 24 GB of swap.
+# Lean's default kernel only: since 0.2.1 the extra kernels of --paranoid are off with Mathlib, because
+# nanoda overflows its stack on the whole library (see lean/README.md).
 # It checks the default target, the library MoebiusSymmetry. Challenge (it has `sorry`) and Solution
 # are not default targets in lean/lakefile.toml; the comparator builds and checks both.

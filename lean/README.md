@@ -128,12 +128,12 @@ COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v m
 ## lean-proof-guard
 
 [lean-proof-guard](https://github.com/carlok/lean-proof-guard) (Apache-2.0) is pinned at commit
-`d2fff48b4596966544f686c52b9e8d2371d91133` and configured by `lean-proof-guard.toml` at the
+`af38394eef09cc3bf1eb55ad782e972acc95ff67` and configured by `lean-proof-guard.toml` at the
 repository root. The Lake package directory is `lean/`. The workflow is
 `.github/workflows/lean-proof-guard.yml`; `checks.yml` is unchanged.
 
 - **env-audit:** audits every declaration of `MoebiusSymmetry` and `MoebiusSymmetry.*`, runs the self-test, and replays the headline `#print axioms` lines in `MoebiusSymmetry/Axioms.lean`.
-- **kernel-check:** `lake check`, a clean build plus a kernel replay. Because this is a Mathlib project, it runs on pushes to `main` and on manual runs.
+- **kernel-check:** `lake check`, a clean build plus a kernel replay. Because this is a Mathlib project, it runs on pushes to `main` and on manual runs, with Lean's default kernel only.
 - **comparator:** `lake comparator` on `comparator.json`, with Lean's kernel, nanoda and con-ron. It builds `Challenge` and `Solution` itself.
 
 Local run, 2026-12-11, in Podman (Linux, 11 CPUs, 16 GB), at `main` 9a29138 with this configuration.
@@ -180,6 +180,16 @@ Fourth local run, 2026-12-12, on `lean-palomar`, with the main theorem proved:
 
 The kernel-check predates the Palomar files; the library's Lean files are the same in both commits. In the comparator run nanoda took about 16 s and 386 MiB at its peak, and con-ron about 14 s and 725 MiB. The largest process was the exporter, at about 3.8 GiB. Both runs were outside a sandbox, because the local container has no `bwrap`.
 
+CI run [48965374026](https://github.com/carlok/moebius-symmetry-curves-lean/actions/runs/48965374026), 2026-12-12, on e85e410, with lean-proof-guard 0.2.0 (d2fff48), sandboxed:
+
+| Check | Result |
+|---|---|
+| env-audit | passed |
+| comparator | `Solution` matches `Challenge`; accepted by con-ron (50,994 declarations), nanoda and Lean's default kernel |
+| kernel-check (`--paranoid`) | **failed**: nanoda aborted with a stack overflow (exit 134) while replaying the whole library with its Mathlib imports, about 425,000 declarations. Lean's default and paranoid kernels, lean4lean, con-leche and con-ron accepted it |
+
+nanoda therefore gave no verdict on the whole library. The declaration at which it overflows is not known. lean-proof-guard 0.2.1, pinned since then, no longer runs the extra kernels on the whole library of a Mathlib project; the comparator still runs nanoda and con-ron on the pinned theorem and its dependencies.
+
 ```bash
-uvx --from git+https://github.com/carlok/lean-proof-guard@d2fff48b4596966544f686c52b9e8d2371d91133 lean-proof-guard env-audit --config ../lean-proof-guard.toml --json env-audit.json
+uvx --from git+https://github.com/carlok/lean-proof-guard@af38394eef09cc3bf1eb55ad782e972acc95ff67 lean-proof-guard env-audit --config ../lean-proof-guard.toml --json env-audit.json
 ```
