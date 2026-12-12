@@ -231,8 +231,8 @@ Palomar's requirements were read again on 2026-12-12 (PalomarPolicy `CONTRIBUTIN
    in `LICENSE-paper`, a name that Palomar does not count as a licence file.
 2. **Done (2026-12-12): `cs.LO` and `68V20` are dropped.** Palomar asks to classify the mathematics, not the
    use of Lean. Carlo left the choice of categories to the coordinating session.
-3. **`review`.** It says `agent-reviewed`, by a second Claude session, with no human review recorded. Change
-   it if Carlo has reviewed the statement.
+3. **Done (2026-12-12): `review`.** It says `unchecked`, with no human review recorded. Carlo asked for the
+   conservative wording, so the earlier `agent-reviewed` entry, for a second Claude session, is removed.
 4. **`spend_usd`** is left out, because it is optional and not known here.
 5. The relationship `formalizes` and the endorsement `participated` state that the note came first and that
    its author directed the formalization.

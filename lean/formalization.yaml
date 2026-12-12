@@ -119,14 +119,9 @@ fidelity:
     k = 1 gives a cyclic group of order 2.
 
 review:
-  status: "agent-reviewed"
-  reviewers:
-    - "Claude (a second session, not the one that wrote the proof)"
+  status: "unchecked"
   notes: >-
-    No human review of the Lean statement or proof is recorded, and the source note is not refereed. A second Claude
-    session compared the definitions and the statement with the note before the proof was written. Afterwards it
-    read MainBound.lean, MainChecks.lean, MainTheorem.lean and the statement files of the proof. It did not read
-    MainTransport.lean or MainNormal.lean line by line. This is a check by the same kind of AI system that wrote the work, not an independent review.
+    No human review of the Lean statement or proof is recorded, and the source note is not refereed.
 
 alignment:
   namespace: "MoebiusSymmetry.Main"
