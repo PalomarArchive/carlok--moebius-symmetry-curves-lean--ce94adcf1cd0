@@ -156,3 +156,8 @@
 - The equivalence of the polynomial definition of "preserves the curve" with the point-set one (Nullstellensatz) is not formalized.
 - The co-author lines were removed from the messages of the unpushed commits (approved by Carlo, relayed by the coordinating session). Only messages changed, so the files in each commit are the same, but commit ids after 9a29138 are new. The ids quoted in these documents and in the file headers are those of `lean-palomar`. The other local branches keep the old ids.
 - Wrote the Palomar package (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`); decisions in `PALOMAR_DRAFT.md` §8. The local kernel-check passed on f6a3f00 and the comparator, with con-ron and nanoda, on da86a5a; figures in `README.md`. Nothing is submitted.
+
+## 2026-12-12: wording of the Palomar package
+
+- The sharpness half is now described as the existential consequence of Theorem 8, in `formalization.yaml`, `Challenge.lean`, `MainTheorem.lean` and both READMEs. The statement does not name the curve; the explicit family is a separate library result. Only comments changed in the Lean files.
+- `formalization.yaml` records the second Claude session's limited review again, and states which licence covers what.

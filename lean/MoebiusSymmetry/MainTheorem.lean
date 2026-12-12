@@ -7,8 +7,10 @@ public import MoebiusSymmetry.MainBound
 /-!
 # The sharp `4n` bound: statement
 
-Theorems 4 and 8 of `paper/moebius_symmetry_bound.tex` as one statement, with no cited input as a
-hypothesis. Frozen before the proof; the statement is not to be edited afterwards. The note is
+Theorem 4 of `paper/moebius_symmetry_bound.tex` and the existential consequence of Theorem 8, as one
+statement, with no cited input as a hypothesis. Theorem 8 for its explicit polynomial is proved
+separately: `sharp_standing`, `sharp_realLocus_infinite`, `isSymmetry_sharpGroup` and
+`sharp_group_card`. Frozen before the proof; the statement is not to be edited afterwards. The note is
 AI-assisted and not refereed.
 -/
 

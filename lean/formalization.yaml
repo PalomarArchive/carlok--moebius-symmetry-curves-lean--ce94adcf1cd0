@@ -8,12 +8,16 @@ project:
     structure (x,y) -> (conj y, conj x), whose real points lie on a sphere. Let F be a finite group of Möbius and
     anti-Möbius maps of the sphere preserving C, with cyclic or dihedral holomorphic part. Then F has order at most
     4n. More precisely, if N is the largest order of a holomorphic element of F, then |F| <= 4N when N <= n, and when
-    N > n the number N is even, N <= 2n-2 and |F| <= 2N. The bound 4n is attained for every n >= 2, by a curve with
-    infinitely many real points and a group with dihedral holomorphic part of order 2n. No smoothness is assumed.
+    N > n the number N is even, N <= 2n-2 and |F| <= 2N. The bound is sharp in every degree: for every n >= 2 there
+    exist such a curve, with infinitely many real points, and such a group, with dihedral holomorphic part of order
+    2n, for which |F| = 4n. The statement asserts existence only and does not name the curve. That the explicit
+    family X^n Y^n - 2(X^n + Y^n) + 1 attains the bound is a separate result of the repository's library, used in the
+    proof. No smoothness is assumed.
     Preserving C is defined through its equation: the action of the map sends the equation to a nonzero multiple of
     itself. For irreducible C this agrees with preserving the set of points of C, but that equivalence is not
     formalized. The repository's library also proves parts of the same note's later results; some of them take cited
-    facts as explicit hypotheses, and none of them is part of the compared statement. The repository is MIT-licensed.
+    facts as explicit hypotheses, and none of them is part of the compared statement. The MIT licence covers the
+    Lean formalization and everything else outside the folder paper/. The draft note in paper/ is under CC BY 4.0.
     The proof uses the library curve-symmetry-lean, by the same author, which is under Apache-2.0.
   authors:
     - "Carlo Perassi"
@@ -73,8 +77,10 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized in this entry: Theorem 4 of the note, both parts, and Theorem 8, as the single theorem
-    MoebiusSymmetry.Main.sharp_four_n_bound, with no cited result as a hypothesis. Not in this entry: the case of
+    Formalized in this entry: Theorem 4 of the note, both parts, and the existential consequence of Theorem 8 (for
+    every n >= 2 some curve and group attain 4n), as the single theorem MoebiusSymmetry.Main.sharp_four_n_bound, with
+    no cited result as a hypothesis. Not in this entry: Theorem 8 for its explicit polynomial
+    X^n Y^n - 2(X^n + Y^n) + 1, which is proved separately in the library; the case of
     polyhedral holomorphic part, the table of the maximal order M(n) (Theorem 10), and the classification of full
     symmetry groups (Theorems 17, 20, 21). The library has partial results towards these; its README lists them with
     their hypotheses. Not formalized anywhere in the project: that an irreducible curve of bidegree (n,n) has an
@@ -113,23 +119,31 @@ fidelity:
     two agree for irreducible C by the Nullstellensatz; this equivalence is not formalized. (2) The curve is given by
     its affine equation, irreducible and of degree n in each variable; the note derives this from irreducibility of C
     and bidegree (n,n). (3) The bound does not assume infinitely many real points, which the note assumes throughout
-    and remarks are not needed. (4) Theorems 4 and 8 are one statement; N <= 2n-2 is written N + 2 <= 2n, and the
+    and remarks are not needed. (4) Theorem 4 and the existential
+    consequence of Theorem 8 are one statement. Theorem 8 of the note names the polynomial
+    X^n Y^n - 2(X^n + Y^n) + 1; the Lean statement does not. N <= 2n-2 is written N + 2 <= 2n, and the
     consequence 2N <= 4n-4 is left to the reader. (5) The largest order N is the greatest element of the set of orders
     of elements of the holomorphic part. (6) "Dihedral" means isomorphic to DihedralGroup k, of order 2k, for some k;
     k = 1 gives a cyclic group of order 2.
 
 review:
-  status: "unchecked"
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (a second session, not the one that wrote the proof)"
   notes: >-
-    No human review of the Lean statement or proof is recorded, and the source note is not refereed.
+    No human review of the Lean statement or proof is recorded, and the source note is not refereed. A second Claude
+    session compared the frozen definitions and statement with the note before the proof was written. Afterwards it
+    read MainBound.lean, MainChecks.lean, MainTheorem.lean and the statement files of the proof. It did not read
+    MainTransport.lean or MainNormal.lean line by line. This limited check was made by the same kind of AI system
+    that wrote the work, so it is not an independent review.
 
 alignment:
   namespace: "MoebiusSymmetry.Main"
   statements:
-    - source: "Theorem 4, parts (1) and (2), and Theorem 8"
+    - source: "Theorem 4, parts (1) and (2), and the existential consequence of Theorem 8"
       lean: "MoebiusSymmetry.Main.sharp_four_n_bound"
       module: "Solution"
       status: "proved"
-      note: "First conjunct: Theorem 4. Second conjunct: Theorem 8, with infinitely many real points."
+      note: "First conjunct: Theorem 4. Second conjunct: for every n >= 2 some curve with infinitely many real points and some group attain 4n. This follows from Theorem 8, whose explicit polynomial is not in the statement."
 
 acknowledgements: "Lean 4, Mathlib, and curve-symmetry-lean."

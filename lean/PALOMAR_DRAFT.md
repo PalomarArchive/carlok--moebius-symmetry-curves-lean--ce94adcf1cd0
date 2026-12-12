@@ -4,7 +4,7 @@
 files are modules, and every Lean file here is a module (branch `lean-modules`). §1 and §2 record the
 state before that. The package files (`Challenge.lean`, `Solution.lean`, `comparator.json`,
 `formalization.yaml`) are written and checked locally; §8 has the decisions and the open points.
-Nothing is submitted. Where §3 to §6 differ from the files, the files are right.
+Where §3 to §6 differ from the files, the files are right.
 
 This is a draft for Carlo's approval. The note and this
 formalization are AI-assisted (Claude), and the note is not refereed. That disclosure
@@ -95,7 +95,7 @@ and the three standard axioms; the definitions and the statement are unchanged s
 
 **How it differs from the paper**
 
-- Theorems 4 and 8 are one statement, a conjunction: the bound with parts (1) and (2), and sharpness.
+- Theorem 4 and the existential consequence of Theorem 8 are one statement, a conjunction: the bound with parts (1) and (2), and sharpness.
 - `G_C` is defined by polynomials, not by point sets. `f` is a symmetry when it is the map of some
   matrix `g` and the pulled-back equation is a nonzero multiple of `P`. The paper says "the action of
   the map on `P¹ × P¹` preserves `C`". For irreducible `C` the two agree by the Nullstellensatz; that
@@ -231,8 +231,9 @@ Palomar's requirements were read again on 2026-12-12 (PalomarPolicy `CONTRIBUTIN
    in `LICENSE-paper`, a name that Palomar does not count as a licence file.
 2. **Done (2026-12-12): `cs.LO` and `68V20` are dropped.** Palomar asks to classify the mathematics, not the
    use of Lean. Carlo left the choice of categories to the coordinating session.
-3. **Done (2026-12-12): `review`.** It says `unchecked`, with no human review recorded. Carlo asked for the
-   conservative wording, so the earlier `agent-reviewed` entry, for a second Claude session, is removed.
+3. **Done (2026-12-12): `review`.** It says `agent-reviewed`, by a second Claude session, with the limits of
+   that check and with no human review recorded. The version at e85e410 said `unchecked`, which left out a
+   check that these notes document.
 4. **`spend_usd`** is left out, because it is optional and not known here.
 5. The relationship `formalizes` and the endorsement `participated` state that the note came first and that
    its author directed the formalization.

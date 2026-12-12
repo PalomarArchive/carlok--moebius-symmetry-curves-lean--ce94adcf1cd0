@@ -24,8 +24,8 @@ maps preserving `C`, and `H` its subgroup of Möbius maps.
 
 * If `H` is cyclic or dihedral, then `|F| ≤ 4n`. In terms of the largest order `N` of an element of
   `H`: if `N ≤ n` then `|F| ≤ 4N`, and if `N > n` then `N` is even, `N ≤ 2n - 2` and `|F| ≤ 2N`.
-* The bound `4n` is attained for every `n ≥ 2`, by a curve with infinitely many real points and a
-  group whose Möbius part is dihedral of order `2n`.
+* The bound is sharp in every degree: for every `n ≥ 2` there exist such a curve, with infinitely many
+  real points, and such a group, with Möbius part dihedral of order `2n`, for which `|F| = 4n`.
 
 ## How to read the statement
 
@@ -42,11 +42,14 @@ maps preserving `C`, and `H` its subgroup of Möbius maps.
 * `DihedralGroup k` has order `2k`. The hypothesis allows every `k`. For `k = 1` the group is cyclic
   of order 2, and `k = 0` is the infinite dihedral group, which a finite `F` excludes.
 * Infinitely many real points are not assumed in the bound. The sharpness part provides them.
+* **Sharpness is an existence statement.** It does not say which curve attains the bound. Theorem 8 of
+  the note names one, `XⁿYⁿ - 2(Xⁿ + Yⁿ) + 1 = 0`; that this family attains the bound is a separate
+  result of the library, used in the proof, and cannot be read off this theorem.
 * Polyhedral `H` (tetrahedral, octahedral, icosahedral) is outside this theorem.
 
-The result is Theorems 4 and 8 of the draft note `paper/moebius_symmetry_bound.tex` in this
-repository. The note and this formalization were prepared with AI assistance, and the note is not
-refereed.
+The result is Theorem 4 and the existential consequence of Theorem 8 of the draft note
+`paper/moebius_symmetry_bound.tex` in this repository. The note and this formalization were prepared
+with AI assistance, and the note is not refereed.
 -/
 
 namespace MoebiusSymmetry.Main

@@ -4,12 +4,12 @@ This folder holds the Lean 4 formalization of the draft note `paper/moebius_symm
 
 ## Main theorem: the sharp `4n` bound
 
-`MoebiusSymmetry.Main.sharp_four_n_bound` is Theorems 4 and 8 of the note as one statement. It is proved with no cited result as a hypothesis, no `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+`MoebiusSymmetry.Main.sharp_four_n_bound` is Theorem 4 of the note and the existential consequence of Theorem 8, as one statement. It is proved with no cited result as a hypothesis, no `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 Let `C` be an irreducible curve of bidegree `(n, n)` in `P¹ × P¹`, `n ≥ 2`, real for `(x, y) ↦ (ȳ, x̄)`. Let `F` be a finite group of Möbius and anti-Möbius maps preserving `C`, and let its holomorphic part `H` be cyclic or dihedral. Let `N` be the largest order of an element of `H`.
 
 - **Bound:** `|F| ≤ 4n`. If `N ≤ n`, then `|F| ≤ 4N`. If `N > n`, then `N` is even, `N ≤ 2n − 2` and `|F| ≤ 2N`.
-- **Sharpness:** for every `n ≥ 2` some such curve, with infinitely many real points, has such a group of order exactly `4n`, with `H` dihedral of order `2n`.
+- **Sharpness:** for every `n ≥ 2` some such curve, with infinitely many real points, has such a group of order exactly `4n`, with `H` dihedral of order `2n`. This is an existence statement and does not name the curve. That the explicit family `XⁿYⁿ − 2(Xⁿ + Yⁿ) + 1` of Theorem 8 attains the bound is a separate result of the library (M3 below), used in the proof.
 
 **Read this before relying on it.**
 
@@ -123,7 +123,7 @@ COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v m
   - `thm21_Ih_list`: the degree list of type `I_h`.
 - **Cited, not formalized:** the structural part of Theorem 21's necessity, which runs through facts 1–3 of Section 5 (polyhedral invariant theory).
 - **Not attempted:** the sufficiency halves of Theorems 17, 20 and 21. They need Bertini, the dimension counts (Lemma 19) and arguments about general and real members of linear systems. With Bertini and the dimension counts as hypotheses, almost nothing would be left for Lean to check. The Python certificates stay outside Lean.
-- **Palomar:** the package files are in this folder and are not submitted. `PALOMAR_DRAFT.md` records the decisions and the open points.
+- **Palomar:** the package files are in this folder. `PALOMAR_DRAFT.md` records the decisions and the open points.
 
 ## lean-proof-guard
 
