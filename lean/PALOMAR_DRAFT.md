@@ -193,11 +193,13 @@ entry must say that the note is AI-assisted and not refereed.
 
 ## 7. Decisions
 
-Decided by Carlo: option A (2026-12-11, done), and one main result, the sharp `4n` bound, with M3 included
-because it is the sharpness half (2026-12-12).
+Decided by Carlo: option A (2026-12-11, done), and a single main result with its dependencies, with M3
+included if it contributes to it (2026-12-12). The coordinating Claude session then chose the sharp `4n`
+bound, with M3 as its sharpness half, and Carlo was told.
 
 The frozen statement of §4 was reviewed by the coordinating session, which asked for the proof. It
-then checked the proof and asked for the package files (§8).
+then read `MainBound.lean`, `MainChecks.lean`, `MainTheorem.lean` and the statement files, but not
+`MainTransport.lean` or `MainNormal.lean` line by line, and asked for the package files (§8).
 
 ## 8. The package (2026-12-12)
 

@@ -141,7 +141,7 @@
 
 ## 2026-12-12: session 9 (main statement for Palomar; no proof of the bound)
 
-- Branch `lean-palomar` from `lean-modules`. Scope decided by Carlo, relayed by the coordinating session: one main result, the sharp `4n` bound (Theorems 4 and 8).
+- Branch `lean-palomar` from `lean-modules`. Scope: Carlo asked for a single main result with its dependencies; the coordinating Claude session chose the sharp `4n` bound (Theorems 4 and 8), and Carlo was told.
 - Froze `sharp_four_n_bound` (`MainTheorem.lean`, with `sorry`) and its definitions (`MainDefs.lean`, Mathlib only) in commit 8329af0.
 - Proved the sanity checks in `MainChecks.lean` before freezing: composition, agreement with the M1 and M6 actions, behaviour at `∞`, and the whole sharpness half. No `sorry`, standard axioms only.
 - The aggregate imports `MainChecks.lean`, not `MainTheorem.lean`. `MainTheorem.lean` has to be added once the bound is proved.

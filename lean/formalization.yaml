@@ -98,9 +98,11 @@ automation:
         wall_time: "about two days, 11 and 12 December 2026"
         hardware: "one local computer, Linux container"
       prompting_notes: >-
-        Carlo Perassi set the milestones, chose the main theorem and decided on the dependency; a coordinating Claude
-        session relayed this to the working sessions. Instructions: no new axioms, no sorry, no native_decide, and
-        report a false statement instead of changing it.
+        Carlo Perassi set the milestones and decided on the dependency. Carlo asked for a single main result with its
+        dependencies, and for the sharpness milestone (Theorem 8) to be included if it contributes to that result. A
+        coordinating Claude session then chose this theorem, and Carlo was told. That session relayed the instructions to
+        the working sessions: no new axioms, no sorry, no native_decide, and report a false statement instead of
+        changing it.
   notes: >-
     The source note was also prepared with AI assistance (Claude).
 
@@ -122,8 +124,9 @@ review:
     - "Claude (a second session, not the one that wrote the proof)"
   notes: >-
     No human review of the Lean statement or proof is recorded, and the source note is not refereed. A second Claude
-    session compared the definitions and the statement with the note before the proof was written, and read the
-    proof afterwards. This is a check by the same kind of AI system that wrote the work, not an independent review.
+    session compared the definitions and the statement with the note before the proof was written. Afterwards it
+    read MainBound.lean, MainChecks.lean, MainTheorem.lean and the statement files of the proof. It did not read
+    MainTransport.lean or MainNormal.lean line by line. This is a check by the same kind of AI system that wrote the work, not an independent review.
 
 alignment:
   namespace: "MoebiusSymmetry.Main"
