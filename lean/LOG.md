@@ -146,3 +146,11 @@
 - Proved the sanity checks in `MainChecks.lean` before freezing: composition, agreement with the M1 and M6 actions, behaviour at `∞`, and the whole sharpness half. No `sorry`, standard axioms only.
 - The aggregate imports `MainChecks.lean`, not `MainTheorem.lean`. `MainTheorem.lean` has to be added once the bound is proved.
 - Details, differences from the paper and the proof estimate: `PALOMAR_DRAFT.md` §4. Metadata codes checked: §6.
+
+## 2026-12-12: session 10 (proof of the main theorem)
+
+- The coordinating session reviewed the frozen statement and asked for the proof. `sharp_four_n_bound` is proved, with no new hypothesis, no `sorry` and the three standard axioms. `MainDefs.lean` and the statement are byte-identical to bf2c8e4.
+- New files: `MainTransport.lean` (the pullback preserves the hypotheses on the curve), `MainNormal.lean` (diagonalization, proportional matrices, normal forms), `MainBound.lean` (index, normality, the two parts of the bound). 804 lines in all; the estimate was 600 to 900. `theorem4_short` and `theorem4_long` are used as they are.
+- `MainTheorem.lean` is in the aggregate, and `sharp_four_n_bound` is the first headline theorem.
+- Clean build, env-audit, self-test and headline axioms pass; numbers in `README.md`. The kernel-check queued for `lean-modules` was cancelled before it started; it runs on this branch instead.
+- The equivalence of the polynomial definition of "preserves the curve" with the point-set one (Nullstellensatz) is not formalized.

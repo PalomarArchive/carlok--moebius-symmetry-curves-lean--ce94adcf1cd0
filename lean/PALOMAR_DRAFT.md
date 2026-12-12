@@ -3,7 +3,7 @@
 **Update, 2026-12-12:** option A is done. curve-symmetry-lean is pinned at `ad8d394`, where its library
 files are modules, and every Lean file here is a module (branch `lean-modules`). §1 and §2 record the
 state before that. `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` are
-not started; they wait for the review of the frozen main statement (§4).
+not started; they wait for the review of the proof (§4).
 
 This is a draft for Carlo's approval. The note and this
 formalization are AI-assisted (Claude), and the note is not refereed. That disclosure
@@ -89,8 +89,8 @@ confirm how the comparator treats them (§4).
 
 One theorem is compared: `MoebiusSymmetry.Main.sharp_four_n_bound`, in `MoebiusSymmetry/MainTheorem.lean`,
 with its definitions in `MoebiusSymmetry/MainDefs.lean` (Mathlib only). Both were frozen in commit
-`bf2c8e4`. The bound is not proved yet (`sorry`), so the aggregate does not import `MainTheorem.lean`,
-and the guard does not see it. M4, M5 and M6 stay in the library and the README, outside the entry.
+`bf2c8e4`, before the proof. The theorem is proved since 2026-12-12 (commit `499e098`), with no `sorry`
+and the three standard axioms; the definitions and the statement are unchanged since the freeze. M4, M5 and M6 stay in the library and the README, outside the entry.
 
 **How it differs from the paper**
 
@@ -122,16 +122,14 @@ and the guard does not see it. M4, M5 and M6 stay in the library and the README,
 - `sharpness`: `sharpPoly` with `sharpGroup` proves the sharpness half exactly as frozen. So the
   hypotheses of the bound are satisfiable for every `n ≥ 2`.
 
-**Proof still to do: the bound.** Estimate: 600 to 900 lines. Nothing has to be assumed; Klein's
-classification is not used, because "cyclic or dihedral" is a hypothesis.
+**The proof of the bound** (804 lines in three files). Nothing is assumed; Klein's classification is not
+used, because "cyclic or dihedral" is a hypothesis.
 
-| Step | Estimate |
+| File | Content |
 |---|---|
-| `IsRealCurve` is preserved by `pullback` (irreducibility and exact degrees; the hardest step) | 200–300 lines |
-| A Möbius map of finite order `N ≥ 2` is conjugate to `z ↦ ζz`, `ζ` a primitive `N`-th root | 100–150 |
-| Two matrices of the same map differ by a scalar, and `pullback` then changes by a nonzero factor | 50 |
-| `⟨h⟩` is normal in `F` when `N ≥ 3`, hence the four normal forms | 100–150 |
-| Largest element order of a cyclic or dihedral group; `theorem4_short` and `theorem4_long` (M2) applied | 150–250 |
+| `MainTransport.lean` | `pullback` preserves `IsRealCurve` (irreducibility, exact degrees, reality) and conjugates symmetries |
+| `MainNormal.lean` | a Möbius map of finite order is conjugate to `z ↦ ζz`; matrices of the same map give proportional pullbacks; the four normal forms |
+| `MainBound.lean` | index at most 2; the cyclic group of an element of largest order `N ≥ 3` is normal in `F`; then `theorem4_short` and `theorem4_long` |
 
 **Alternative considered: point sets.** `G_C` could be the maps preserving the real points on the sphere.
 That needs no polynomial action in the statement, so there is less to audit. It is equivalent only when
@@ -221,4 +219,5 @@ entry must say that the note is AI-assisted and not refereed.
 Decided by Carlo: option A (2026-12-11, done), and one main result, the sharp `4n` bound, with M3 included
 because it is the sharpness half (2026-12-12).
 
-Open: review of the frozen statement of §4, before its proof starts.
+The frozen statement of §4 was reviewed by the coordinating session, which asked for the proof. Open:
+review of the proof, before the submission files are written.
