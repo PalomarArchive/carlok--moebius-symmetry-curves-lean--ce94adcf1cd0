@@ -3,7 +3,7 @@
 **Update, 2026-12-12:** option A is done. curve-symmetry-lean is pinned at `ad8d394`, where its library
 files are modules, and every Lean file here is a module (branch `lean-modules`). §1 and §2 record the
 state before that. `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` are
-not started; they wait for Carlo's choice of the first submission.
+not started; they wait for the review of the frozen main statement (§4).
 
 This is a draft for Carlo's approval. The note and this
 formalization are AI-assisted (Claude), and the note is not refereed. That disclosure
@@ -81,13 +81,9 @@ lean/
                             runs `lake comparator comparator.json` with the bundled kernels
 ```
 
-The statements use project definitions: `BPoly`, `exponent`, `rotate` and `conjugateSwap`
-from curve-symmetry-lean, and `Standing`, `antiSwap`, `ofXY`, `invAct`, `hAct`, `PolyType`,
-`InS`, `tableE`, `TableHyp`, `maxOrder`, the sphere maps of M2/M3, and `sharpPoly` from this
-repository. Proposal: define them in `Challenge.lean` verbatim and list them in
-`definition_names`, so the comparator checks that `Solution` uses the same bodies. A first
-`lake comparator` dry run must confirm that the comparator accepts definitions that come
-through an import chain. **Not tested yet.**
+The compared statement uses only the eleven definitions of `MoebiusSymmetry/MainDefs.lean`, which imports
+Mathlib only, so `Challenge.lean` can repeat them verbatim. A first `lake comparator` dry run must still
+confirm how the comparator treats them (§4).
 
 ## 4. The compared statement (2026-12-12; replaces the earlier list of 34 theorems)
 
