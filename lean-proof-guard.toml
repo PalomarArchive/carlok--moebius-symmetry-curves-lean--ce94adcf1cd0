@@ -15,8 +15,12 @@ headline_audit_file = "MoebiusSymmetry/Axioms.lean"
 self_test = true
 
 [comparator]
-# No Challenge.lean yet. Turned on as part of the Palomar conversion, which needs Carlo's approval.
-enabled = false
+# lean/comparator.json: the one theorem of lean/Challenge.lean against lean/Solution.lean, with Lean's
+# kernel and the two bundled kernels that Palomar also runs.
+enabled = true
+external_kernels = ["nanoda", "con-ron"]
 
 [kernel_check]
 # Mathlib project: by default this runs on pushes to main and manual runs, with 24 GB of swap.
+# It checks the default target, the library MoebiusSymmetry. Challenge (it has `sorry`) and Solution
+# are not default targets in lean/lakefile.toml; the comparator builds and checks both.

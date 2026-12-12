@@ -1,5 +1,7 @@
 name = "moebius_symmetry"
 version = "0.1.0"
+# Challenge and Solution are left out on purpose. Challenge holds the statement with `sorry`, and
+# Solution declares the same name as MoebiusSymmetry.MainTheorem. `lake comparator` builds both.
 defaultTargets = ["MoebiusSymmetry"]
 
 # Pinned dependency: carlok/curve-symmetry-lean. Mathlib comes transitively at
@@ -11,3 +13,10 @@ rev = "ad8d3945934cac8630ae5c7a1405dcdb0064ce64"
 
 [[lean_lib]]
 name = "MoebiusSymmetry"
+
+# The Palomar entry: the statement (Mathlib only) and its proof from the library.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
