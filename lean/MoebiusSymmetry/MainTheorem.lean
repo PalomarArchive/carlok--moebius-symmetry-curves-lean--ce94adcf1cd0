@@ -1,6 +1,6 @@
 module
 
-public import MoebiusSymmetry.MainDefs
+public import MoebiusSymmetry.MainBound
 
 @[expose] public section
 
@@ -40,7 +40,7 @@ theorem sharp_four_n_bound :
     (∀ n : ℕ, 2 ≤ n →
       ∃ P : MvPolynomial (Fin 2) ℂ, IsRealCurve n P ∧ (realPoints P).Infinite ∧
         ∃ F : Subgroup (Equiv.Perm (OnePoint ℂ)), Finite F ∧ (∀ f ∈ F, IsSymmetry n P f) ∧
-          Nonempty (holomorphicPart F ≃* DihedralGroup n) ∧ Nat.card F = 4 * n) := by
-  sorry
+          Nonempty (holomorphicPart F ≃* DihedralGroup n) ∧ Nat.card F = 4 * n) :=
+  ⟨fun _ _ hP F hfin hF hH => bound hP F hfin hF hH, fun _ hn => sharpness _ hn⟩
 
 end MoebiusSymmetry.Main
