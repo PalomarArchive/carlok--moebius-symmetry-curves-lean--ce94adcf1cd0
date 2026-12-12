@@ -225,10 +225,11 @@ Palomar's requirements were read again on 2026-12-12 (PalomarPolicy `CONTRIBUTIN
 
 **Needs Carlo before a submission**
 
-1. **`LICENSE` is not recognised.** Palomar's detector must find one standard licence. The sentence about
-   `paper/` in the root `LICENSE` brings the similarity to MIT down to 82% (98% is needed). Without that
-   sentence the detector reports `MIT` at 100%. `LICENSE-paper` already states the licence of `paper/`, and
-   its name is not one that Palomar counts. The file was not changed.
+1. **Done (2026-12-12): `LICENSE` is recognised.** The sentence about `paper/` had brought the similarity to
+   MIT down to 82% (98% is needed). Carlo approved its removal, made in 9abc67a, and the file is now the plain
+   MIT text. Palomar's `detect_license.rb` (PalomarSubmission `e54accd`, licensee 10.0.0), run on the new
+   file, reports `MIT`, an exact match. The scope of the two licences is stated in the root `README.md` and
+   in `LICENSE-paper`, a name that Palomar does not count as a licence file.
 2. **`cs.LO` and `68V20`.** Palomar asks to classify the mathematics, not the use of Lean. The codes are valid
    and only egregious mismatches are rejected, but the reviewer may comment on them.
 3. **`review`.** It says `agent-reviewed`, by a second Claude session, with no human review recorded. Change
