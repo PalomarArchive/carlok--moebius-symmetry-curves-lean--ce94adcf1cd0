@@ -177,12 +177,11 @@ the arXiv category list.
 
 | Field | Value |
 |---|---|
-| `classification.arxiv` | `["math.AG", "math.GR", "cs.LO"]`, primary first |
-| `classification.msc2020` | `["14H37", "14P05", "51B10", "68V20"]`, primary first |
+| `classification.arxiv` | `["math.AG", "math.GR"]`, primary first |
+| `classification.msc2020` | `["14H37", "14P05", "51B10"]`, primary first |
 | 14H37 | Automorphisms of curves |
 | 14P05 | Real algebraic sets |
 | 51B10 | Möbius geometries |
-| 68V20 | Formalization of mathematics in connection with theorem provers |
 | `project.license` | `MIT`; the dependency curve-symmetry-lean is Apache-2.0 (say so in `project.description`) |
 | `project.authors`, `responsible_maintainers` | `["Carlo Perassi"]` only |
 | AI use | `automation.methods` (`method: agent`, `framework: "Claude Code"`, models) |
@@ -230,8 +229,8 @@ Palomar's requirements were read again on 2026-12-12 (PalomarPolicy `CONTRIBUTIN
    MIT text. Palomar's `detect_license.rb` (PalomarSubmission `e54accd`, licensee 10.0.0), run on the new
    file, reports `MIT`, an exact match. The scope of the two licences is stated in the root `README.md` and
    in `LICENSE-paper`, a name that Palomar does not count as a licence file.
-2. **`cs.LO` and `68V20`.** Palomar asks to classify the mathematics, not the use of Lean. The codes are valid
-   and only egregious mismatches are rejected, but the reviewer may comment on them.
+2. **Done (2026-12-12): `cs.LO` and `68V20` are dropped.** Palomar asks to classify the mathematics, not the
+   use of Lean. Carlo left the choice of categories to the coordinating session.
 3. **`review`.** It says `agent-reviewed`, by a second Claude session, with no human review recorded. Change
    it if Carlo has reviewed the statement.
 4. **`spend_usd`** is left out, because it is optional and not known here.

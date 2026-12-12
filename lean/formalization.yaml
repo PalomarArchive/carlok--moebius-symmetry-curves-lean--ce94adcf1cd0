@@ -22,8 +22,8 @@ project:
     - "Carlo Perassi"
 
 classification:
-  arxiv: ["math.AG", "math.GR", "cs.LO"]
-  msc2020: ["14H37", "14P05", "51B10", "68V20"]
+  arxiv: ["math.AG", "math.GR"]
+  msc2020: ["14H37", "14P05", "51B10"]
 
 sources:
   - title: "The largest Möbius symmetry group of a real curve of bidegree (n,n) on the ellipsoid (unpublished draft, 11 December 2026), Theorems 4 and 8"
