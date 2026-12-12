@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The sharp 4n bound for Möbius symmetries of real curves of bidegree (n,n)"
+  description: >-
+    Let C be an irreducible curve of bidegree (n,n), n >= 2, in P^1 x P^1 over the complex numbers, real for the
+    structure (x,y) -> (conj y, conj x), whose real points lie on a sphere. Let F be a finite group of Möbius and
+    anti-Möbius maps of the sphere preserving C, with cyclic or dihedral holomorphic part. Then F has order at most
+    4n. More precisely, if N is the largest order of a holomorphic element of F, then |F| <= 4N when N <= n, and when
+    N > n the number N is even, N <= 2n-2 and |F| <= 2N. The bound 4n is attained for every n >= 2, by a curve with
+    infinitely many real points and a group with dihedral holomorphic part of order 2n. No smoothness is assumed.
+    Preserving C is defined through its equation: the action of the map sends the equation to a nonzero multiple of
+    itself. For irreducible C this agrees with preserving the set of points of C, but that equivalence is not
+    formalized. The repository's library also proves parts of the same note's later results; some of them take cited
+    facts as explicit hypotheses, and none of them is part of the compared statement. The repository is MIT-licensed.
+    The proof uses the library curve-symmetry-lean, by the same author, which is under Apache-2.0.
+  authors:
+    - "Carlo Perassi"
+  license: "MIT"
+  responsible_maintainers:
+    - "Carlo Perassi"
+
+classification:
+  arxiv: ["math.AG", "math.GR", "cs.LO"]
+  msc2020: ["14H37", "14P05", "51B10", "68V20"]
+
+sources:
+  - title: "The largest Möbius symmetry group of a real curve of bidegree (n,n) on the ellipsoid (unpublished draft, 11 December 2026), Theorems 4 and 8"
+    type: "paper"
+    authors:
+      - "Carlo Perassi"
+    id: "https://github.com/carlok/moebius-symmetry-curves-lean"
+    location: "paper/moebius_symmetry_bound.tex and .pdf in this repository: Section 1 (setting), Lemmas 1-3, Theorem 4, Theorem 8"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    note: >-
+      The note was written before the formalization. It is an unpublished draft, prepared with AI assistance (Claude),
+      and it is not refereed. Novelty is unknown: a web search that read summaries only found no printed statement of
+      the bound, which is weak evidence.
+    author_endorsement: participated
+  - title: "Galois morphism computing the gonality of a nonsingular projective curve on a Hirzebruch surface"
+    type: "paper"
+    authors:
+      - "Takeshi Takahashi"
+    id: "doi:10.1016/j.jpaa.2011.04.020"
+    location: "Journal of Pure and Applied Algebra 216 (2012), 12-19; the note cites Theorem 3"
+    relationship: background
+    note: >-
+      The note cites it for the fact that automorphisms of smooth curves of bidegree (n,n), n >= 3, extend to
+      P^1 x P^1. Context only: neither the statement nor the proof uses it.
+    author_endorsement: not-contacted
+  - title: "Large orders of automorphisms of smooth curves in P^1 x P^1"
+    type: "paper"
+    authors:
+      - "Taro Hayashi"
+      - "Keika Shimahara"
+    id: "arXiv:2512.14948v1"
+    relationship: background
+    note: >-
+      Orders of single automorphisms of smooth curves of bidegree (a,b) over the complex numbers. The present result
+      concerns whole finite groups, for a real structure, without smoothness. Context only.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/carlok/curve-symmetry-lean"
+    relationship: builds-on
+    note: >-
+      By the same author, Apache-2.0, pinned at commit ad8d3945934cac8630ae5c7a1405dcdb0064ce64. It formalizes the
+      sharp bounds for Euclidean symmetries of real plane curves. This project uses its sphere maps, its rotation
+      action on polynomials and its irreducibility lemmas in the proof. The statement does not depend on it.
+      Its plane-curve theorem is registered as PALOMAR-2026-09-18-000007, from carlok/sharp-symmetry-bounds-lean.
+
+status:
+  scope: >-
+    Formalized in this entry: Theorem 4 of the note, both parts, and Theorem 8, as the single theorem
+    MoebiusSymmetry.Main.sharp_four_n_bound, with no cited result as a hypothesis. Not in this entry: the case of
+    polyhedral holomorphic part, the table of the maximal order M(n) (Theorem 10), and the classification of full
+    symmetry groups (Theorems 17, 20, 21). The library has partial results towards these; its README lists them with
+    their hypotheses. Not formalized anywhere in the project: that an irreducible curve of bidegree (n,n) has an
+    affine equation of degree n in each variable, and that preserving the point set of C is equivalent to the
+    condition on the equation used here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents, working in several coordinated sessions, wrote the Lean statements, definitions, proofs, checks
+        and documentation, including this file. Lean 4.35.0 and Mathlib ran in a Podman container. Statements were
+        committed before their proofs and not edited afterwards. lean-proof-guard, also written by Claude agents,
+        audits the axioms of every declaration.
+      cost:
+        wall_time: "about two days, 11 and 12 December 2026"
+        hardware: "one local computer, Linux container"
+      prompting_notes: >-
+        Carlo Perassi set the milestones, chose the main theorem and decided on the dependency; a coordinating Claude
+        session relayed this to the working sessions. Instructions: no new axioms, no sorry, no native_decide, and
+        report a false statement instead of changing it.
+  notes: >-
+    The source note was also prepared with AI assistance (Claude).
+
+fidelity:
+  divergences: >-
+    (1) "f preserves C" is defined through the equation: f is the Möbius or anti-Möbius map of a matrix g, and the
+    pulled-back equation is a nonzero multiple of P. The note defines it by the action on the curve in P^1 x P^1. The
+    two agree for irreducible C by the Nullstellensatz; this equivalence is not formalized. (2) The curve is given by
+    its affine equation, irreducible and of degree n in each variable; the note derives this from irreducibility of C
+    and bidegree (n,n). (3) The bound does not assume infinitely many real points, which the note assumes throughout
+    and remarks are not needed. (4) Theorems 4 and 8 are one statement; N <= 2n-2 is written N + 2 <= 2n, and the
+    consequence 2N <= 4n-4 is left to the reader. (5) The largest order N is the greatest element of the set of orders
+    of elements of the holomorphic part. (6) "Dihedral" means isomorphic to DihedralGroup k, of order 2k, for some k;
+    k = 1 gives a cyclic group of order 2.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (a second session, not the one that wrote the proof)"
+  notes: >-
+    No human review of the Lean statement or proof is recorded, and the source note is not refereed. A second Claude
+    session compared the definitions and the statement with the note before the proof was written, and read the
+    proof afterwards. This is a check by the same kind of AI system that wrote the work, not an independent review.
+
+alignment:
+  namespace: "MoebiusSymmetry.Main"
+  statements:
+    - source: "Theorem 4, parts (1) and (2), and Theorem 8"
+      lean: "MoebiusSymmetry.Main.sharp_four_n_bound"
+      module: "Solution"
+      status: "proved"
+      note: "First conjunct: Theorem 4. Second conjunct: Theorem 8, with infinitely many real points."
+
+acknowledgements: "Lean 4, Mathlib, and curve-symmetry-lean."

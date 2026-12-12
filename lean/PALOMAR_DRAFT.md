@@ -2,8 +2,9 @@
 
 **Update, 2026-12-12:** option A is done. curve-symmetry-lean is pinned at `ad8d394`, where its library
 files are modules, and every Lean file here is a module (branch `lean-modules`). §1 and §2 record the
-state before that. `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` are
-not started; they wait for the review of the proof (§4).
+state before that. The package files (`Challenge.lean`, `Solution.lean`, `comparator.json`,
+`formalization.yaml`) are written and checked locally; §8 has the decisions and the open points.
+Nothing is submitted. Where §3 to §6 differ from the files, the files are right.
 
 This is a draft for Carlo's approval. The note and this
 formalization are AI-assisted (Claude), and the note is not refereed. That disclosure
@@ -136,30 +137,6 @@ That needs no polynomial action in the statement, so there is less to audit. It 
 there are infinitely many real points, which would then have to be a hypothesis of the bound. The missing
 direction can build on `dvd_of_realLocus_subset` of curve-symmetry-lean, at an estimated extra 100 lines.
 
-### Draft `comparator.json`
-
-```json
-{
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
-  "theorem_names": ["MoebiusSymmetry.Main.sharp_four_n_bound"],
-  "definition_names": [
-    "MoebiusSymmetry.Main.mobius", "MoebiusSymmetry.Main.conj", "MoebiusSymmetry.Main.antiMobius",
-    "MoebiusSymmetry.Main.substitute", "MoebiusSymmetry.Main.pullback",
-    "MoebiusSymmetry.Main.antiPullback", "MoebiusSymmetry.Main.dagger",
-    "MoebiusSymmetry.Main.IsRealCurve", "MoebiusSymmetry.Main.realPoints",
-    "MoebiusSymmetry.Main.IsSymmetry", "MoebiusSymmetry.Main.holomorphicPart"
-  ],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-  "enable_nanoda": true
-}
-```
-
-To test in the dry run: whether `definition_names` may name definitions and a structure like these, whether
-the challenge must mirror the split into two files (lean-proof-guard README, trap 3), and `nanoda` on this
-package. On curve-symmetry-lean's CI `nanoda` crashed under `--paranoid` with a stack overflow (exit 134)
-at about 15 GB of RAM plus swap, as reported by the coordinating session.
-
 ## 5. Hypotheses of the library theorems
 
 The compared theorem of §4 has no cited input as a hypothesis. This table concerns the other theorems
@@ -219,5 +196,41 @@ entry must say that the note is AI-assisted and not refereed.
 Decided by Carlo: option A (2026-12-11, done), and one main result, the sharp `4n` bound, with M3 included
 because it is the sharpness half (2026-12-12).
 
-The frozen statement of §4 was reviewed by the coordinating session, which asked for the proof. Open:
-review of the proof, before the submission files are written.
+The frozen statement of §4 was reviewed by the coordinating session, which asked for the proof. It
+then checked the proof and asked for the package files (§8).
+
+## 8. The package (2026-12-12)
+
+Palomar's requirements were read again on 2026-12-12 (PalomarPolicy `CONTRIBUTING.md`, PalomarSubmission at
+`e54accd`, PalomarTemplate at `2891de4`).
+
+**Decisions**
+
+- **`definition_names` is empty.** A name listed there is a deliberate hole: the comparator checks its type
+  and lets its body differ. With an empty list the comparator follows the theorem to every definition it
+  uses and requires identical bodies. Listing the eleven definitions would have weakened the check.
+- **`Solution.lean` imports the definitions** from `MainDefs.lean` and does not repeat them.
+- **`Solution.lean` restates the theorem** instead of importing `MainTheorem.lean`. Both modules declare the
+  same name, so they cannot be loaded together.
+- **Default target: the library only.** `lake check` and the environment audit therefore cover the whole
+  library and never meet the `sorry` of `Challenge.lean`. The comparator builds and judges `Challenge` and
+  `Solution`.
+- **Kernels.** Since 2026-12-05 Palomar's mandatory second kernel is con-ron, with con-leche when con-ron
+  cannot decide. nanoda is advisory there: running out of time, memory or stack is a warning, not a
+  rejection. `enable_nanoda` is accepted and ignored. The guard here runs nanoda and con-ron.
+- **Project path.** The package is in `lean/`, so a submission must name `lean` as the project path and
+  `lean/comparator.json` as the configuration. The licence file is read from the repository root.
+
+**Needs Carlo before a submission**
+
+1. **`LICENSE` is not recognised.** Palomar's detector must find one standard licence. The sentence about
+   `paper/` in the root `LICENSE` brings the similarity to MIT down to 82% (98% is needed). Without that
+   sentence the detector reports `MIT` at 100%. `LICENSE-paper` already states the licence of `paper/`, and
+   its name is not one that Palomar counts. The file was not changed.
+2. **`cs.LO` and `68V20`.** Palomar asks to classify the mathematics, not the use of Lean. The codes are valid
+   and only egregious mismatches are rejected, but the reviewer may comment on them.
+3. **`review`.** It says `agent-reviewed`, by a second Claude session, with no human review recorded. Change
+   it if Carlo has reviewed the statement.
+4. **`spend_usd`** is left out, because it is optional and not known here.
+5. The relationship `formalizes` and the endorsement `participated` state that the note came first and that
+   its author directed the formalization.

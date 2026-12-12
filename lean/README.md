@@ -1,13 +1,41 @@
-# Lean 4 formalization (in progress)
+# Lean 4 formalization
 
-This folder holds the Lean 4 formalization of the note `paper/moebius_symmetry_bound.tex`. The note and this formalization are AI-assisted (Claude) and the note is not refereed.
+This folder holds the Lean 4 formalization of the draft note `paper/moebius_symmetry_bound.tex`. The note and this formalization were prepared with AI assistance (Claude). The note is not refereed, and no human review of the Lean code is recorded.
 
-## Status (2026-12-12)
+## Main theorem: the sharp `4n` bound
 
-- **Main theorem (proved, no `sorry`, nothing cited assumed):** `MoebiusSymmetry.Main.sharp_four_n_bound` in `MoebiusSymmetry/MainTheorem.lean`, Theorems 4 and 8 of the note as one statement. Let `P` be the equation of an irreducible curve of bidegree `(n, n)`, `n ≥ 2`, real for `τ`, and `F` a finite group of Möbius and anti-Möbius maps preserving it, with cyclic or dihedral holomorphic part. Then `|F| ≤ 4n`, with the refinements in terms of the largest element order `N`; and for every `n ≥ 2` some such curve with infinitely many real points has such a group of order exactly `4n`. Same three axioms.
-  - The definitions are in `MainDefs.lean`, the checks on them in `MainChecks.lean`, the proof of the bound in `MainTransport.lean`, `MainNormal.lean` and `MainBound.lean`.
-  - "`f` preserves the curve" is defined by polynomials: the action of `f` sends `P` to a nonzero multiple of `P`. The note says it of the point set in `P¹ × P¹`. The two agree for irreducible curves by the Nullstellensatz; **that equivalence is not formalized.**
-  - The hypotheses that the M1 and M2 theorems below take as cited (normal forms, "the map transforms `P` into a multiple of `P`") are proved here from the definitions.
+`MoebiusSymmetry.Main.sharp_four_n_bound` is Theorems 4 and 8 of the note as one statement. It is proved with no cited result as a hypothesis, no `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+Let `C` be an irreducible curve of bidegree `(n, n)` in `P¹ × P¹`, `n ≥ 2`, real for `(x, y) ↦ (ȳ, x̄)`. Let `F` be a finite group of Möbius and anti-Möbius maps preserving `C`, and let its holomorphic part `H` be cyclic or dihedral. Let `N` be the largest order of an element of `H`.
+
+- **Bound:** `|F| ≤ 4n`. If `N ≤ n`, then `|F| ≤ 4N`. If `N > n`, then `N` is even, `N ≤ 2n − 2` and `|F| ≤ 2N`.
+- **Sharpness:** for every `n ≥ 2` some such curve, with infinitely many real points, has such a group of order exactly `4n`, with `H` dihedral of order `2n`.
+
+**Read this before relying on it.**
+
+- "`f` preserves `C`" is defined through the equation `P` of `C`: the action of `f` sends `P` to a nonzero multiple of `P`. The note says it of the curve itself. The two agree for irreducible curves by the Nullstellensatz; **that equivalence is not formalized.**
+- The curve is given by its affine equation, irreducible and of degree `n` in each variable. The note derives this from the bidegree; the derivation is not formalized.
+- The bound does not assume infinitely many real points.
+- Polyhedral `H` is not covered.
+
+| File | Role |
+|---|---|
+| `Challenge.lean` | the statement and its eleven definitions, from Mathlib only; one `sorry` by design |
+| `Solution.lean` | the same statement, proved from the library |
+| `comparator.json` | tells `lake comparator` to check the second against the first |
+| `formalization.yaml` | metadata, sources, AI use, differences from the note |
+| `MoebiusSymmetry/MainDefs.lean` | the same definitions in the library; `MainChecks.lean` has the checks on them |
+| `MoebiusSymmetry/MainTransport.lean`, `MainNormal.lean`, `MainBound.lean` | the proof of the bound |
+| `MoebiusSymmetry/MainTheorem.lean` | the theorem inside the library |
+
+`Solution.lean` does not repeat the definitions. They come from `MainDefs.lean`, and the comparator checks that they are identical to those of `Challenge.lean`. `definition_names` is empty in `comparator.json` on purpose: a name listed there is compared by its type only, so listing the definitions would weaken the check.
+
+`Challenge` and `Solution` are not default targets of `lake build`. Build them by name. The project depends on [curve-symmetry-lean](https://github.com/carlok/curve-symmetry-lean), by the same author, under Apache-2.0; this repository is MIT.
+
+## The rest of the library (2026-12-12)
+
+These results are not part of the compared statement. Several take cited facts as explicit hypotheses; each entry says which. The hypotheses that M1 and M2 take as cited (normal forms, "the map transforms `P` into a multiple of `P`") are proved for the main theorem, from its definitions.
+
 - **Proved (M1, no `sorry`):** Lemmas 1–3 of the note and the symmetric-support remark of Section 1, in their algebraic form: `support_symm_of_dagger`, `lemma1_supp`, `lemma2_long`, `lemma3_norefl` in `MoebiusSymmetry/Statements.lean`. Axioms: `propext`, `Classical.choice`, `Quot.sound` only (printed by `MoebiusSymmetry/Axioms.lean` at build time).
 - **Assumed, not proved:** the step from geometry to algebra. M1 takes "the map transforms `P` into `μP`" as a hypothesis; that a map preserving the curve does this is not formalized.
 - **Proved (M3, no `sorry`):** Theorem 8 (sharpness) for `P_n = XⁿYⁿ − 2(Xⁿ + Yⁿ) + 1`, `n ≥ 2`: `sharp_standing` (bidegree `(n, n)`, irreducible, symmetric support), `sharp_dagger` (`P_n† = P_n`), `sharp_realLocus_infinite`, `sharp_rotate`, `sharp_antiSwap`, and, for the group of sphere maps generated by `z ↦ ζ^k z`, `z ↦ ζ^{-k}/z` and `z ↦ z̄`: `sharp_group_card` (order `4n`), `sharp_group_preserves` (each map preserves the curve), `sharp_group_holomorphic` (the Möbius part is dihedral of order `2n`). In `MoebiusSymmetry/SharpStatements.lean`; same three axioms.
@@ -95,7 +123,7 @@ COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v m
   - `thm21_Ih_list`: the degree list of type `I_h`.
 - **Cited, not formalized:** the structural part of Theorem 21's necessity, which runs through facts 1–3 of Section 5 (polyhedral invariant theory).
 - **Not attempted:** the sufficiency halves of Theorems 17, 20 and 21. They need Bertini, the dimension counts (Lemma 19) and arguments about general and real members of linear systems. With Bertini and the dimension counts as hypotheses, almost nothing would be left for Lean to check. The Python certificates stay outside Lean.
-- **Palomar:** see `PALOMAR_DRAFT.md`. It holds the findings and the draft layout; nothing is converted yet.
+- **Palomar:** the package files are in this folder and are not submitted. `PALOMAR_DRAFT.md` records the decisions and the open points.
 
 ## lean-proof-guard
 
@@ -106,7 +134,7 @@ repository root. The Lake package directory is `lean/`. The workflow is
 
 - **env-audit:** audits every declaration of `MoebiusSymmetry` and `MoebiusSymmetry.*`, runs the self-test, and replays the headline `#print axioms` lines in `MoebiusSymmetry/Axioms.lean`.
 - **kernel-check:** `lake check`, a clean build plus a kernel replay. Because this is a Mathlib project, it runs on pushes to `main` and on manual runs.
-- **comparator:** off until `Challenge.lean` exists. It will be turned on during the Palomar conversion.
+- **comparator:** `lake comparator` on `comparator.json`, with Lean's kernel, nanoda and con-ron. It builds `Challenge` and `Solution` itself.
 
 Local run, 2026-12-11, in Podman (Linux, 11 CPUs, 16 GB), at `main` 9a29138 with this configuration.
 There is no `bwrap` in the container, so `kernel-check` ran with `--no-sandbox`; the sandboxed run happens in CI.

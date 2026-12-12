@@ -4,6 +4,10 @@ Draft note and scripts by Carlo Perassi. Not refereed by humans. Prepared with A
 
 Repository: https://github.com/carlok/moebius-symmetry-curves-lean
 
+## Formalized in Lean
+
+The bound |F| ≤ 4n for cyclic or dihedral holomorphic part, and its sharpness for every n ≥ 2 (Theorems 4 and 8 below), are proved in Lean 4 as one theorem, `sharp_four_n_bound`, with no cited result assumed. The statement is in `lean/Challenge.lean`; see `lean/README.md`. "Preserves the curve" is defined there through the equation of the curve, and its equivalence with the point-set version is not formalized. The Lean code was also written with AI assistance (Claude), and no human review of it is recorded.
+
 ## The question
 
 A real curve of bidegree (n,n) on the quadric ellipsoid, equivalently an algebraic curve on the Riemann sphere given by a real polynomial in z and z̄, can be preserved by Möbius and anti-Möbius maps. Which finite groups occur as its **full** symmetry group, and how large can they be?
@@ -35,7 +39,7 @@ A web search (summaries only) found no printed statement of the bound, of M(n) o
 ```
 paper/   moebius_symmetry_bound.tex, .pdf
 code/    scripts (Python 3, free software only) and their outputs
-lean/    ONBOARDING_PROMPT.md for the Lean 4 formalization (not started)
+lean/    Lean 4 formalization; start from lean/README.md
 ```
 
 ## Reproducing the computations
