@@ -2,7 +2,7 @@
 
 ## Base
 
-- Dependency: `carlok/curve-symmetry-lean` at commit `18d3984fd32e7482b98bc0ac42753e8508d236dd` (Lake package `curve_symmetry`). It builds in Podman with 3825 jobs and no errors.
+- Dependency: `carlok/curve-symmetry-lean` at commit `ad8d3945934cac8630ae5c7a1405dcdb0064ce64` (Lake package `curve_symmetry`), the module-system version, since 2026-12-12. Before that, the pin was `18d3984fd32e7482b98bc0ac42753e8508d236dd`, which built in Podman with 3825 jobs and no errors.
 - Toolchain `leanprover/lean4:v4.35.0`. Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, taken transitively from that commit and recorded in `lake-manifest.json`.
 - Build environment: `lean/Containerfile` (Debian plus elan). The build runs in Podman named volumes, so nothing is installed on the host.
 
@@ -51,7 +51,7 @@ The step from geometry to algebra ("the map preserves C, so the transformed poly
 
 ## Status
 
-M1, M2, M3, M4, M5 (Theorem 10 from cited inputs), M6 necessity (Lemmas 14(3),(4), 15, 16; Theorem 17 necessity for every axial type, with Lemma 14 (1), (2) as hypotheses; Theorem 20 for S_4 and D_2h) and the degree arithmetic of Theorem 21 are proved on `lean-integrate` (2026-12-11); see `LOG.md`. The sufficiency halves of Theorems 17, 20 and 21 are not attempted (see `README.md`). Carlo's approval of the Eisenstein route was relayed on 2026-12-11 together with the push of M1 to `main`. The Eisenstein route for M3 was approved by Carlo on 2026-12-11 and is the one used.
+Since 2026-12-12 every Lean file here is a module (branch `lean-modules`). M1, M2, M3, M4, M5 (Theorem 10 from cited inputs), M6 necessity (Lemmas 14(3),(4), 15, 16; Theorem 17 necessity for every axial type, with Lemma 14 (1), (2) as hypotheses; Theorem 20 for S_4 and D_2h) and the degree arithmetic of Theorem 21 are proved on `lean-integrate` (2026-12-11); see `LOG.md`. The sufficiency halves of Theorems 17, 20 and 21 are not attempted (see `README.md`). Carlo's approval of the Eisenstein route was relayed on 2026-12-11 together with the push of M1 to `main`. The Eisenstein route for M3 was approved by Carlo on 2026-12-11 and is the one used.
 
 ## Order of work after approval
 

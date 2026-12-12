@@ -125,3 +125,16 @@
 - All 56 declarations of the eight freeze commits (M1 5ae5593, M3 32597fa, M2 6f88b3b, M4 f890582, M6 481b62d and c6efe5b, M5 f3c1ea4, Theorem 21 746f59e) are byte-identical, up to `:=`, in the integrated tree.
 - Clean build of the integrated tree: 3674 jobs, no `sorry`, 34 `#print axioms` lines with standard axioms only (`lemma14_3` uses two of the three). The only warnings in this repository's files are 6 hints from Lean to add `module` next to direct Mathlib imports. Earlier entries say "no warnings" because the check script filtered these hints out.
 - lean-proof-guard on 76fccdb: all four local checks pass; the numbers are in `README.md`. `kernel-check` took 12 h 40 min of wall time, against 54 min on `main`; the cause is not established.
+
+## 2026-12-12: session 8 (conversion to Lean modules)
+
+- Branch `lean-modules` from `lean-integrate` e2ef6e1. Re-pinned curve_symmetry from `18d3984` to `ad8d3945934cac8630ae5c7a1405dcdb0064ce64`; only its two revision fields changed in `lake-manifest.json`. Toolchain and Mathlib are unchanged.
+- Every Lean file got `module` and `public import`, and every file except the aggregate `MoebiusSymmetry.lean` got `@[expose] public section`. The rest of each file is byte-identical to e2ef6e1. There were no `private` declarations to change.
+- Clean Podman build, unfiltered log: 3674 jobs, no errors, warnings or hints.
+- The 56 frozen declarations are byte-identical up to `:=`.
+- Constants compared with e2ef6e1 (559 before, 560 now):
+  - Every name written in the source is kept, with the same kind and the same type.
+  - 273 compiler-generated helpers (`_proof_…`, `_simp_…` and similar) now carry a `_private.<module>.0.` prefix.
+  - Apart from that prefix: `Sharp.full._proof_2` and `_proof_3` are now `_proof_8` and `_proof_9`, and `PolyType.oddOrder.match_1.splitter._sparseCasesOn_3` is new.
+  - The values of `sphereConjPerm`, `Sharp.full` and `instDecidableEqPolyType` differ only inside proof arguments (helper names, eta-expansion).
+- lean-proof-guard: env-audit, self-test and headline axioms pass; numbers in `README.md`.

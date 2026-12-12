@@ -1,6 +1,11 @@
 # Palomar readiness: findings and draft layout (2026-12-11)
 
-This is a draft for Carlo's approval. No file has been converted. The note and this
+**Update, 2026-12-12:** option A is done. curve-symmetry-lean is pinned at `ad8d394`, where its library
+files are modules, and every Lean file here is a module (branch `lean-modules`). §1 and §2 record the
+state before that. `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` are
+not started; they wait for Carlo's choice of the first submission.
+
+This is a draft for Carlo's approval. The note and this
 formalization are AI-assisted (Claude), and the note is not refereed. That disclosure
 must appear in every submitted README and in `formalization.yaml`.
 
@@ -172,7 +177,7 @@ sources:
     relationship: formalizes
     note: "AI-assisted (Claude); not refereed."
 related_formalizations:
-  - "https://github.com/carlok/curve-symmetry-lean (dependency, pinned 18d3984)"
+  - "https://github.com/carlok/curve-symmetry-lean (dependency, pinned ad8d394)"
 ```
 
 ## 7. Decisions needed from Carlo before conversion

@@ -34,7 +34,7 @@ See `PLAN.md` for the plan and `LOG.md` for the dated log.
 
 ## Pinned versions
 
-- Dependency: `github.com/carlok/curve-symmetry-lean` at commit `18d3984fd32e7482b98bc0ac42753e8508d236dd`
+- Dependency: `github.com/carlok/curve-symmetry-lean` at commit `ad8d3945934cac8630ae5c7a1405dcdb0064ce64` (its library files are Lean modules, and so are all the files here)
 - Lean toolchain: `leanprover/lean4:v4.35.0`
 - Mathlib: `56a005855ea17e0b0958f73ec801ae140b0a1679` (transitive, see `lake-manifest.json`)
 
@@ -124,6 +124,16 @@ Second local run, 2026-12-11 to 12, on `lean-integrate` at 76fccdb (all results 
 | kernel-check (`--no-sandbox`) | accepted by Lean's kernel, standard axioms; container peak 7.2 GB; 12 h 40 min of wall time, of which 24 min user and 170 min system CPU |
 
 The long wall time is not explained. The Podman VM (16 GB, no swap) was shared with other containers and shows heavy page-cache refaulting, which suggests memory or I/O pressure rather than proof work.
+
+Third local run, 2026-12-12, on `lean-modules`, after the conversion to Lean modules:
+
+| Check | Result |
+|---|---|
+| clean build (project and curve_symmetry) | 3674 jobs, 0 warnings or hints in the unfiltered log |
+| env-audit | 560 declarations in 11 modules, 0 violations; closure 52,570 constants, the same three axioms |
+| self-test | 13 of 13 planted violations found |
+| headline axioms | 34 theorems, 0 failures |
+| kernel-check (`--no-sandbox`) | not run yet on this tree |
 
 ```bash
 uvx --from git+https://github.com/carlok/lean-proof-guard@d2fff48b4596966544f686c52b9e8d2371d91133 lean-proof-guard env-audit --config ../lean-proof-guard.toml --json env-audit.json
