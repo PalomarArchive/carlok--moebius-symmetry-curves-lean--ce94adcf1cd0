@@ -48,7 +48,7 @@ noncomputable def sharpPoly (n : ℕ) : BPoly :=
   X 0 ^ n * X 1 ^ n - C 2 * (X 0 ^ n + X 1 ^ n) + 1
 
 /-- The curve `C_n` on the Riemann sphere. -/
-def sharpSphereLocus (n : ℕ) : Set Sphere :=
+noncomputable def sharpSphereLocus (n : ℕ) : Set Sphere :=
   ((↑) : ℂ → Sphere) '' realLocus (sharpPoly n)
 
 /-- Complex conjugation on the sphere, fixing `∞`. -/
@@ -483,7 +483,7 @@ lemma card_full : Nat.card (full (n := n)) = 4 * n := by
     · rintro (hf | ⟨g, hg, rfl⟩)
       · exact Or.inl hf
       · right
-        show (g * sphereConjPerm) * sphereConjPerm ∈ holo (n := n)
+        change (g * sphereConjPerm) * sphereConjPerm ∈ holo (n := n)
         rw [mul_assoc, sphereConjPerm_mul_self, mul_one]
         exact hg
   have hdisj : Disjoint (holo (n := n) : Set (Equiv.Perm Sphere))
@@ -583,9 +583,8 @@ theorem sharp_antiSwap {n : ℕ} {ζ : ℂ} (hζ : ζ ^ n = 1) :
   ring
 
 -- The frozen hypothesis `2 ≤ n` is not needed by the proof (any `n ≥ 1` works).
-set_option linter.unusedVariables false in
 /-- Theorem 8: the symmetry group has order `4n`. -/
-theorem sharp_group_card {n : ℕ} [NeZero n] (hn : 2 ≤ n) :
+theorem sharp_group_card {n : ℕ} [NeZero n] (_hn : 2 ≤ n) :
     Nat.card (sharpGroup n) = 4 * n := by
   rw [Sharp.sharpGroup_eq]
   exact Sharp.card_full
@@ -601,9 +600,8 @@ theorem sharp_group_preserves (n : ℕ) [NeZero n] :
     exact fun p => Sharp.conj_preserves n p
 
 -- The frozen hypothesis `2 ≤ n` is not needed by the proof (any `n ≥ 1` works).
-set_option linter.unusedVariables false in
 /-- Theorem 8: the holomorphic part of the group is dihedral of order `2n`. -/
-theorem sharp_group_holomorphic {n : ℕ} [NeZero n] (hn : 2 ≤ n) :
+theorem sharp_group_holomorphic {n : ℕ} [NeZero n] (_hn : 2 ≤ n) :
     Nonempty (DihedralGroup n ≃* ↥(sharpGroup n ⊓ sphereMobiusHom.range)) := by
   exact ⟨(MonoidHom.ofInjective Sharp.dihedralHom_injective).trans
     (MulEquiv.subgroupCongr Sharp.inf_eq.symm)⟩

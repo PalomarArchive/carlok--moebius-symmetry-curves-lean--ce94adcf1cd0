@@ -161,3 +161,9 @@
 
 - The sharpness half is now described as the existential consequence of Theorem 8, in `formalization.yaml`, `Challenge.lean`, `MainTheorem.lean` and both READMEs. The statement does not name the curve; the explicit family is a separate library result. Only comments changed in the Lean files.
 - `formalization.yaml` records the second Claude session's limited review again, and states which licence covers what.
+
+## 2026-12-13: Lean v4.36.0, for a second Palomar version
+
+- Moved to Lean v4.36.0 and Mathlib `v4.36.0` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`). curve-symmetry-lean moved first, on its branch `lean-v4.36` (commit `dcc0b75bb1ad7be82f2bbdf02e91ef5072fffedd`): proofs changed in 13 of its modules and no statement. That commit is not pushed yet, so this branch only builds where it is available locally.
+- Here only proofs changed, in six modules: `Finsupp.single_apply` where `Polynomial.coeff_monomial` now yields `Finsupp.single` (`M1Aux`), `noncomputable` on `sharpSphereLocus`, tactic `show` replaced by `change`, three flexible `simp` replaced by the `simp only` that `simp?` gives, and lines wrapped at 100 columns. These are the changes the Lean Pool port needs, so the two copies of the proofs agree.
+- Frozen statements: in `sharp_group_card`, `sharp_group_holomorphic`, `theorem4_short` and `cor6_bound` the hypothesis the proof does not use is renamed `_hn` or `_hF`, which drops the two `set_option linter.unusedVariables false in`. Binder names only; the statements' types are unchanged (approved by Carlo, 2026-12-13). `Challenge.lean`, `Solution.lean` and `MainDefs.lean` are unchanged.

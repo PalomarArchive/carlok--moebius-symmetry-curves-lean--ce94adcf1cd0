@@ -59,26 +59,28 @@ theorem mobius_zero_eq_infty {g : GL (Fin 2) ℂ}
 
 theorem rotMap_coe (a : ℂˣ) (z : ℂ) :
     rotMap a (z : OnePoint ℂ) = ((a * z : ℂ) : OnePoint ℂ) := by
-  show mobius (dilationMatrix a a.ne_zero) z = _
+  change mobius (dilationMatrix a a.ne_zero) z = _
   rw [mobius_coe]
-  show (if (0 : ℂ) * z + 1 = 0 then ∞ else ((((a : ℂ) * z + 0) / (0 * z + 1) : ℂ) : OnePoint ℂ)) = _
+  change (if (0 : ℂ) * z + 1 = 0 then ∞
+      else ((((a : ℂ) * z + 0) / (0 * z + 1) : ℂ) : OnePoint ℂ)) = _
   simp
 
 theorem rotMap_infty (a : ℂˣ) : rotMap a ∞ = ∞ := by
-  show mobius (dilationMatrix a a.ne_zero) ∞ = _
+  change mobius (dilationMatrix a a.ne_zero) ∞ = _
   rw [mobius_infty]; exact ite_eq_left rfl
 
 theorem invMap_coe (a : ℂˣ) (z : ℂ) :
     invMap a (z : OnePoint ℂ) = if z = 0 then ∞ else ((a / z : ℂ) : OnePoint ℂ) := by
-  show mobius (inversionMatrix a a.ne_zero) z = _
+  change mobius (inversionMatrix a a.ne_zero) z = _
   rw [mobius_coe]
-  show (if (1 : ℂ) * z + 0 = 0 then ∞ else ((((0 : ℂ) * z + a) / (1 * z + 0) : ℂ) : OnePoint ℂ)) = _
+  change (if (1 : ℂ) * z + 0 = 0 then ∞
+      else ((((0 : ℂ) * z + a) / (1 * z + 0) : ℂ) : OnePoint ℂ)) = _
   simp
 
 theorem invMap_infty (a : ℂˣ) : invMap a ∞ = ((0 : ℂ) : OnePoint ℂ) := by
-  show mobius (inversionMatrix a a.ne_zero) ∞ = _
+  change mobius (inversionMatrix a a.ne_zero) ∞ = _
   rw [mobius_infty]
-  show (if (1 : ℂ) = 0 then ∞ else (((0 : ℂ) / 1 : ℂ) : OnePoint ℂ)) = _
+  change (if (1 : ℂ) = 0 then ∞ else (((0 : ℂ) / 1 : ℂ) : OnePoint ℂ)) = _
   simp
 
 /-- A Möbius map fixing `0` and `∞` is `z ↦ a z`. -/
@@ -95,8 +97,8 @@ theorem eq_rotMap {g : GL (Fin 2) ℂ}
   cases p using OnePoint.rec with
   | infty => rw [hi, rotMap_infty]
   | coe z =>
-    rw [rotMap_coe, mobius_coe, e01, e10, zero_mul, zero_add, add_zero, ite_eq_right h11, Units.val_mk0,
-      mul_div_right_comm]
+    rw [rotMap_coe, mobius_coe, e01, e10, zero_mul, zero_add, add_zero, ite_eq_right h11,
+      Units.val_mk0, mul_div_right_comm]
 
 /-- A Möbius map exchanging `0` and `∞` is `z ↦ a / z`. -/
 theorem eq_invMap {g : GL (Fin 2) ℂ} (h0 : mobius g ((0 : ℂ) : OnePoint ℂ) = ∞)
@@ -136,7 +138,7 @@ theorem exists_map_infty (p : OnePoint ℂ) : ∃ k : GL (Fin 2) ℂ, mobius k �
     refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![z, -1; 1, 0] (by simp [Matrix.det_fin_two]),
       ?_⟩
     rw [mobius_infty]
-    show (if (1 : ℂ) = 0 then ∞ else ((z / 1 : ℂ) : OnePoint ℂ)) = _
+    change (if (1 : ℂ) = 0 then ∞ else ((z / 1 : ℂ) : OnePoint ℂ)) = _
     simp
 
 theorem mobius_inv (g : GL (Fin 2) ℂ) : mobius g⁻¹ = (mobius g)⁻¹ := map_inv _ g
@@ -180,7 +182,8 @@ theorem exists_diagonal_of_infty {g : GL (Fin 2) ℂ} (hi : mobius g ∞ = ∞)
     Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, w; 0, 1] (by simp [Matrix.det_fin_two])
   have k0 : mobius k ((0 : ℂ) : OnePoint ℂ) = w := by
     rw [mobius_coe]
-    show (if (0 : ℂ) * 0 + 1 = 0 then ∞ else ((((1 : ℂ) * 0 + w) / (0 * 0 + 1) : ℂ) : OnePoint ℂ)) = _
+    change (if (0 : ℂ) * 0 + 1 = 0 then ∞
+      else ((((1 : ℂ) * 0 + w) / (0 * 0 + 1) : ℂ) : OnePoint ℂ)) = _
     simp
   have ki : mobius k ∞ = ∞ := by rw [mobius_infty]; exact ite_eq_left rfl
   obtain ⟨a, -, ha⟩ := eq_rotMap (g := k⁻¹ * g * k)

@@ -191,21 +191,21 @@ theorem thm10_table {Occ : ℕ → ℕ → Prop} {Poly : ℕ → PolyType → Pr
       · omega
       · exact hkE h
     cases t
-    · show 12 ≤ 4 * n; omega
-    · show 24 ≤ 4 * n; omega
-    · show 24 ≤ 4 * n; omega
-    · show 24 ≤ 4 * n; omega
-    · show 48 ≤ 4 * n
+    · change 12 ≤ 4 * n; omega
+    · change 24 ≤ 4 * n; omega
+    · change 24 ≤ 4 * n; omega
+    · change 24 ≤ 4 * n; omega
+    · change 48 ≤ 4 * n
       have he := Nat.even_iff.mp (hyp.obs4 n ht)
       by_contra hlt
       have : n = 6 ∨ n = 10 := by omega
       rcases this with rfl | rfl <;> exact hnE (by simp [tableE])
-    · show 60 ≤ 4 * n
+    · change 60 ≤ 4 * n
       rcases hyp.obs2 n .I ht rfl with h | ⟨h, -⟩
       · by_contra hlt
         exact hsmall h (by omega) hn5 hnE
       · omega
-    · show 120 ≤ 4 * n
+    · change 120 ≤ 4 * n
       by_contra hlt
       exact hsmall (hyp.obs3 n ht).2 (by omega) hn5 hnE
 

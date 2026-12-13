@@ -66,9 +66,9 @@ See `PLAN.md` for the plan and `LOG.md` for the dated log.
 
 ## Pinned versions
 
-- Dependency: `github.com/carlok/curve-symmetry-lean` at commit `ad8d3945934cac8630ae5c7a1405dcdb0064ce64` (its library files are Lean modules, and so are all the files here)
-- Lean toolchain: `leanprover/lean4:v4.35.0`
-- Mathlib: `56a005855ea17e0b0958f73ec801ae140b0a1679` (transitive, see `lake-manifest.json`)
+- Dependency: `github.com/carlok/curve-symmetry-lean` at commit `dcc0b75bb1ad7be82f2bbdf02e91ef5072fffedd` (its library files are Lean modules, and so are all the files here)
+- Lean toolchain: `leanprover/lean4:v4.36.0`
+- Mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, tag `v4.36.0` (transitive, see `lake-manifest.json`)
 
 ## Build (Podman only)
 
@@ -93,7 +93,7 @@ COPYFILE_DISABLE=1 tar -C lean --exclude .lake -cf - . | podman run --rm -i -v m
   - `odd_order`: Corollary 6 (the odd-order bound is proved in M4).
   - `obs1` to `obs4`: Lemma 11, from the invariant theory of the polyhedral groups (Klein, Goursat, Molien). It is cited; I found no Lean development of it.
   - `exist_Td`, `exist_Oh`, `exist_Ih`: Lemma 12. It is cited and rests on Gröbner-basis computations for the three explicit curves and on Bertini's theorem (Jouanolou, Th. 6.3).
-- **Bertini, checked and not reused:** marcellop71/AbelianPetri (`CharZeroBertini.lean`) pins the same Lean (v4.35.0) and Mathlib (`56a0058`) as this project. Reusing it was not affordable:
+- **Bertini, checked and not reused:** marcellop71/AbelianPetri (`CharZeroBertini.lean`) pins Lean v4.35.0 and Mathlib `56a0058`, which this project used until 2026-12-13. Reusing it was not affordable:
   - It proves a smoothness statement for base-point-free systems on schemes over `Spec ℂ`. The note needs irreducibility of the general member of a system without fixed components on `P¹ × P¹`.
   - Bridging to this project's `MvPolynomial` model would require `P¹ × P¹` as a scheme and the sections of `O(n, n)`.
   - It pulls in Stacks, MMP, Mordell and CA.
@@ -179,6 +179,16 @@ Fourth local run, 2026-12-12, on `lean-palomar`, with the main theorem proved:
 | comparator (`--no-sandbox`), on da86a5a | `Solution` matches `Challenge`; accepted by con-ron, nanoda and Lean's default kernel; 3 min 19 s |
 
 The kernel-check predates the Palomar files; the library's Lean files are the same in both commits. In the comparator run nanoda took about 16 s and 386 MiB at its peak, and con-ron about 14 s and 725 MiB. The largest process was the exporter, at about 3.8 GiB. Both runs were outside a sandbox, because the local container has no `bwrap`.
+
+Fifth local run, 2026-12-13, on `lean-v4.36`: Lean v4.36.0, Mathlib `v4.36.0`, curve-symmetry-lean at `dcc0b75`:
+
+| Check | Result |
+|---|---|
+| build (`MoebiusSymmetry`, `Challenge`, `Solution`) | 7557 jobs; the only warning is the `sorry` of `Challenge.lean` |
+| curve-symmetry-lean build, warnings as errors | 7856 jobs, no `sorry`; 332 axiom reports, all within `propext`, `Classical.choice`, `Quot.sound` |
+| comparator (`--inadvisably-no-sandbox`) | `Solution` matches `Challenge`; accepted by nanoda and Lean's default kernel; 1 min 24 s |
+
+The kernel-check and lean-proof-guard were not rerun locally on this branch.
 
 CI run [48965374026](https://github.com/carlok/moebius-symmetry-curves-lean/actions/runs/48965374026), 2026-12-12, on e85e410, with lean-proof-guard 0.2.0 (d2fff48), sandboxed:
 

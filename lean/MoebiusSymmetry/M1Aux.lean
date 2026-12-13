@@ -262,7 +262,7 @@ lemma coeff_eq_zero_of_Y_gt {n : ℕ} {P : BPoly} (hY : P.degreeOf 1 = n) {a b :
 lemma partA_coeff (m : ℕ) {n : ℕ} {P : BPoly} (hX : P.degreeOf 0 = n) (k : ℕ) :
     (partA m n P).coeff k = P.coeff (exponent (m + k) k) := by
   classical
-  simp only [partA, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial,
+  simp only [partA, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
     Finset.sum_ite_eq', Finset.mem_range]
   split_ifs with hk
   · rfl
@@ -271,7 +271,7 @@ lemma partA_coeff (m : ℕ) {n : ℕ} {P : BPoly} (hX : P.degreeOf 0 = n) (k : �
 lemma partB_coeff (m : ℕ) {n : ℕ} {P : BPoly} (hY : P.degreeOf 1 = n) (k : ℕ) :
     (partB m n P).coeff k = P.coeff (exponent k (m + k)) := by
   classical
-  simp only [partB, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial,
+  simp only [partB, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
     Finset.sum_ite_eq', Finset.mem_range]
   split_ifs with hk
   · rfl

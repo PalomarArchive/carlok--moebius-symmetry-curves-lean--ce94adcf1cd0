@@ -145,13 +145,16 @@ lemma rotMap_injective : Function.Injective rotMap := by
 lemma invMap_injective : Function.Injective invMap := by
   intro a b h
   have := congrArg (fun f : Equiv.Perm Sphere => f ((1 : ℂ) : Sphere)) h
-  simp [invMap_apply, sphereInversion] at this
+  simp only [invMap_apply, sphereInversion, elim_some, one_ne_zero, ↓reduceIte, div_one,
+    some_eq_iff] at this
   exact Units.ext this
 
 lemma conjInvMap_injective : Function.Injective conjInvMap := by
   intro a b h
   have := congrArg (fun f : Equiv.Perm Sphere => f ((1 : ℂ) : Sphere)) h
-  simp [conjInvMap, Equiv.Perm.mul_apply, invMap_apply, sphereInversion] at this
+  simp only [conjInvMap, Equiv.Perm.mul_apply, Sharp.sphereConjPerm_apply, RCLike.star_def,
+    map_some, map_one, invMap_apply, sphereInversion, elim_some, one_ne_zero, ↓reduceIte,
+    div_one, some_eq_iff] at this
   exact Units.ext this
 
 /-- In a finite set closed under multiplication, every element has finite order and
@@ -212,7 +215,7 @@ end Count
 
 /-- Theorem 4(1), group-theoretic part: `|H| ≤ 2N` and `|F| ≤ 2|H|`.
 With `N ≤ n` this gives `|F| ≤ 4N ≤ 4n`. -/
-theorem theorem4_short {F : Type*} [Group F] [Finite F] (H : Subgroup F)
+theorem theorem4_short {F : Type*} [Group F] [_hF : Finite F] (H : Subgroup F)
     (hidx : H.index ≤ 2)
     (hH : IsCyclic H ∨ ∃ k : ℕ, Nonempty (H ≃* DihedralGroup k))
     {N : ℕ} (hN : ∀ h : H, orderOf h ≤ N) :
@@ -256,7 +259,7 @@ theorem theorem4_long {n N : ℕ} {P : BPoly} (hP : Standing n P) (hNn : n < N)
   have hJfin : J.Finite := hfin.preimage Count.conjInvMap_injective.injOn
   have hRmul : ∀ a ∈ R, ∀ b ∈ R, a * b ∈ R := by
     intro a ha b hb
-    show rotMap (a * b) ∈ F
+    change rotMap (a * b) ∈ F
     rw [← Count.rotMap_mul]; exact hmul _ ha _ hb
   have hRne : R.Nonempty := ⟨ζ, hζF⟩
   have hRcard : R.ncard ≤ N := Count.ncard_le_of_order_le hRfin hRmul hRne hmax
@@ -264,7 +267,7 @@ theorem theorem4_long {n N : ℕ} {P : BPoly} (hP : Standing n P) (hNn : n < N)
   have hK : ∀ a : ℂˣ, conjRotMap a ∉ F := by
     intro a ha
     have hsq : a * Count.starUnit a ∈ R := by
-      show rotMap _ ∈ F
+      change rotMap _ ∈ F
       rw [← Count.conjRotMap_sq]; exact hmul _ ha _ ha
     have hfo := Count.isOfFinOrder_of_mem hRfin hRmul hsq
     obtain ⟨k, hk, hpow⟩ := hfo.exists_pow_eq_one
@@ -291,7 +294,7 @@ theorem theorem4_long {n N : ℕ} {P : BPoly} (hP : Standing n P) (hNn : n < N)
     · rw [h, Set.ncard_empty]; exact Nat.zero_le _
     · refine Set.ncard_le_ncard_of_injOn (fun b => b * b0⁻¹) ?_ ?_ hRfin
       · intro b hb
-        show rotMap _ ∈ F
+        change rotMap _ ∈ F
         rw [← Count.invMap_mul_invMap]; exact hmul _ hb _ hb0
       · intro x _ y _ hxy; simpa using hxy
   have hJcard : J.ncard ≤ R.ncard := by
@@ -299,7 +302,7 @@ theorem theorem4_long {n N : ℕ} {P : BPoly} (hP : Standing n P) (hNn : n < N)
     · rw [h, Set.ncard_empty]; exact Nat.zero_le _
     · refine Set.ncard_le_ncard_of_injOn (fun a => a * (Count.starUnit a0)⁻¹) ?_ ?_ hRfin
       · intro a ha
-        show rotMap _ ∈ F
+        change rotMap _ ∈ F
         rw [← Count.conjInvMap_mul_conjInvMap]; exact hmul _ ha _ ha0
       · intro x _ y _ hxy; simpa using hxy
   -- `F` is covered by the three images

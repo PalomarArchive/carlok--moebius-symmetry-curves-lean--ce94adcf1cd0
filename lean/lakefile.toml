@@ -5,11 +5,11 @@ version = "0.1.0"
 defaultTargets = ["MoebiusSymmetry"]
 
 # Pinned dependency: carlok/curve-symmetry-lean. Mathlib comes transitively at
-# the revision that commit pins (56a005855ea17e0b0958f73ec801ae140b0a1679).
+# the revision that commit pins (fc4f59e577feb1a4956671bc04ac18aaaf8cd842, tag v4.36.0).
 [[require]]
 name = "curve_symmetry"
 git = "https://github.com/carlok/curve-symmetry-lean"
-rev = "ad8d3945934cac8630ae5c7a1405dcdb0064ce64"
+rev = "dcc0b75bb1ad7be82f2bbdf02e91ef5072fffedd"
 
 [[lean_lib]]
 name = "MoebiusSymmetry"

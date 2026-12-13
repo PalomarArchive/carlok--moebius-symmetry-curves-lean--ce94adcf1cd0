@@ -2,8 +2,8 @@
 
 ## Base
 
-- Dependency: `carlok/curve-symmetry-lean` at commit `ad8d3945934cac8630ae5c7a1405dcdb0064ce64` (Lake package `curve_symmetry`), the module-system version, since 2026-12-12. Before that, the pin was `18d3984fd32e7482b98bc0ac42753e8508d236dd`, which built in Podman with 3825 jobs and no errors.
-- Toolchain `leanprover/lean4:v4.35.0`. Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, taken transitively from that commit and recorded in `lake-manifest.json`.
+- Dependency: `carlok/curve-symmetry-lean` at commit `dcc0b75bb1ad7be82f2bbdf02e91ef5072fffedd` (Lake package `curve_symmetry`), its move to Lean v4.36.0, since 2026-12-13. From 2026-12-12 the pin was `ad8d3945934cac8630ae5c7a1405dcdb0064ce64`, the module-system version. Before that, the pin was `18d3984fd32e7482b98bc0ac42753e8508d236dd`, which built in Podman with 3825 jobs and no errors.
+- Toolchain `leanprover/lean4:v4.36.0`. Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (tag `v4.36.0`), taken transitively from that commit and recorded in `lake-manifest.json`.
 - Build environment: `lean/Containerfile` (Debian plus elan). The build runs in Podman named volumes, so nothing is installed on the host.
 
 ## Polynomial model

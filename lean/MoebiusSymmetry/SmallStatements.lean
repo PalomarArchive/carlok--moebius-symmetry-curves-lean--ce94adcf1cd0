@@ -137,7 +137,7 @@ theorem cor6_no_polyhedral {H : Type*} [Group H] {n : ℕ}
     exact absurd (h (by decide)) (by omega)
 
 /-- Corollary 6: `|F| ≤ 8` for `n = 2` and `|F| ≤ 48` for `n ≤ 4`. -/
-theorem cor6_bound {F : Type*} [Group F] [Finite F] (H : Subgroup F) (hidx : H.index ≤ 2)
+theorem cor6_bound {F : Type*} [Group F] [_hF : Finite F] (H : Subgroup F) (hidx : H.index ≤ 2)
     {n : ℕ}
     (hklein : IsCyclic H ∨ (∃ k : ℕ, Nonempty (H ≃* DihedralGroup k)) ∨
       Nonempty (H ≃* alternatingGroup (Fin 4)) ∨ Nonempty (H ≃* Equiv.Perm (Fin 4)) ∨
